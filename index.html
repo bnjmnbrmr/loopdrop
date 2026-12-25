@@ -294,7 +294,10 @@
   .status:not(:empty){animation:rise .4s var(--ease) both}
   .status.err{color:#c0392b}
   @media (prefers-color-scheme: dark){.status.err{color:#ff8a7a}}
-  .capture-video{position:fixed;left:0;bottom:0;width:4px;height:4px;opacity:.01;pointer-events:none;z-index:-1}
+  /* No z-index:-1 and not display:none: WebKit only presents frames (and fires
+     requestVideoFrameCallback) for a video it actually paints. Behind the page
+     background it starves, and capture hangs until the safety timer. */
+  .capture-video{position:fixed;left:0;bottom:0;width:4px;height:4px;opacity:.01;pointer-events:none}
 
   .info{margin-top:64px}
   .info h2{font-size:16px;letter-spacing:-.01em;margin:0 0 6px;font-weight:700}
@@ -758,8 +761,9 @@
 
   function makeCaptureVideo(){
     var v=document.createElement("video");
-    v.muted=true; v.setAttribute("muted","");
+    v.muted=true; v.defaultMuted=true; v.setAttribute("muted","");
     v.playsInline=true; v.setAttribute("playsinline","");
+    v.setAttribute("webkit-playsinline","");
     v.preload="auto";
     v.className="capture-video";
     v.setAttribute("aria-hidden","true");
@@ -835,6 +839,13 @@
 
       function begin(){
         if(settled || state.cancelled) return;
+        // Watchdog: if no frame callback arrives shortly after playback starts,
+        // this browser is not presenting the capture video (seen on iOS Safari).
+        // Fail fast so the seek fallback can take over instead of hanging.
+        setTimeout(function(){
+          if(!settled && frames.length===0)
+            settle(reject,codedError("capture"));
+        },3500);
         // Safety net: playback time (dur/2) + buffer
         timer=setTimeout(function(){
           if(frames.length>=2) finish();
@@ -1170,11 +1181,24 @@
       return fn(opts,state,function(p){ progress(p*0.45); });
     }
 
+    function captureSeekFallback(){
+      lastPct=-1; progress(0);
+      return captureSeek({start:start,fps:10,maxSec:6},state,
+        function(p){ progress(p*0.45); });
+    }
+
+    // Any capture failure gets the next route instead of a dead end:
+    // playback capture -> seek capture -> download as blob -> seek capture.
+    // The seek route is slower and 10 fps, but it works where frame callbacks
+    // never fire (iOS Safari with an unpainted capture video) and where the
+    // remote host sends no CORS headers.
     function captureWithFallback(){
       return capture().catch(function(e){
-        if(stale() || (e && e.code==="cancelled")) throw e;
-        // Remote without CORS: fetch once as blob and retry
-        if(current && current.remote && !state.triedBlob && e && (e.code==="cors" || e.code==="load")){
+        if(stale() || (e && e.code==="cancelled") || isGifSource) throw e;
+        var seekAttempt=hasRvfc ? captureSeekFallback() : Promise.reject(e);
+        return seekAttempt.catch(function(e2){
+          if(stale() || (e2 && e2.code==="cancelled")) throw e2;
+          if(!current || !current.remote || state.triedBlob) throw e2;
           state.triedBlob=true;
           return fetch(current.url)
             .then(function(r){ if(!r.ok) throw new Error(); return r.blob(); })
@@ -1182,11 +1206,9 @@
               if(stale()) throw codedError("cancelled");
               current.url=URL.createObjectURL(blob);
               current.remote=false; current.objectUrl=true; current.blob=blob;
-              lastPct=-1; progress(0);
-              return capture();
+              return captureSeekFallback();
             });
-        }
-        throw e;
+        });
       });
     }
 
