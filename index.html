@@ -118,7 +118,7 @@
                       "name": "Is anything uploaded?",
                       "acceptedAnswer": {
                               "@type": "Answer",
-                              "text": "No files are uploaded — the GIF is made in your browser. For X links, only the post ID goes to an API to find the media."
+                              "text": "No files are uploaded — the GIF is made in your browser. For X links, the post ID goes to an API to find the media; if your browser can't load it from X directly, this site fetches the public file for you."
                       }
               }
       ]
@@ -390,7 +390,7 @@
       <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">How do I turn an X GIF into a WhatsApp sticker?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>Paste the X post link above, long-press the finished GIF and tap Copy, then paste it into WhatsApp and send. It arrives as an animated sticker.</p></div></div></div>
       <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Why not share a WebP sticker file?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>Websites can't hand stickers to WhatsApp — a shared WebP shows as a static picture. Copying a GIF and pasting it is the route WhatsApp turns into an animated sticker.</p></div></div></div>
       <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">iPhone and Android?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>Yes, both. Long-press the GIF to copy it, then paste it into the WhatsApp message box.</p></div></div></div>
-      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Is anything uploaded?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>No files are uploaded — the GIF is made in your browser. For X links, only the post ID goes to an API to find the media.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Is anything uploaded?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>No files are uploaded — the GIF is made in your browser. For X links, the post ID goes to an API to find the media; if your browser can't load it from X directly, this site fetches the public file for you.</p></div></div></div>
     </div>
   </section>
 
@@ -625,6 +625,7 @@
     resetCurrent();
     var cur={
       kind:"video", url:source.url, remote:!!source.remote,
+      sourceUrl:source.remote?source.url:null,
       objectUrl:!!source.objectUrl, blob:source.blob||null,
       width:0, height:0, duration:0, corsRetry:false, triedBlob:false
     };
@@ -657,11 +658,11 @@
         fetchAsBlob(cur).then(function(ok){
           if(current!==cur) return;
           if(ok) attachPreview(cur);
-          else setStatus("That video could not be read.",true);
+          else videoError();
         });
         return;
       }
-      setStatus("That video could not be read.",true);
+      videoError();
     };
     // X GIFs are small MP4s. Playing and capturing from a blob is far more
     // reliable on iOS than streaming video.twimg.com with range requests,
@@ -676,16 +677,37 @@
     }else attachPreview(cur);
   }
 
+  // The error code is the one clue a bug report can carry: 2 network,
+  // 3 decode, 4 source not supported.
+  function videoError(){
+    var code=pv.error && pv.error.code;
+    setStatus("That video could not be read."+(code?" (error "+code+")":""),true);
+  }
+
+  // Direct download first; when the browser cannot reach video.twimg.com at
+  // all (content blocker, CDN quirk), the same file through this site's own
+  // /api/media proxy. Resolves to a Blob or null, never rejects.
+  function fetchBlob(cur){
+    function attempt(url){
+      return fetch(url).then(function(r){
+        if(!r.ok) throw new Error();
+        return r.blob();
+      });
+    }
+    return attempt(cur.url).catch(function(){
+      if(!cur.sourceUrl || !/^https?:$/.test(location.protocol)) return null;
+      return attempt("/api/media?u="+encodeURIComponent(cur.sourceUrl))
+        .catch(function(){ return null; });
+    });
+  }
+
   function fetchAsBlob(cur){
-    return fetch(cur.url)
-      .then(function(r){ if(!r.ok) throw new Error(); return r.blob(); })
-      .then(function(blob){
-        if(current!==cur) return false;
-        cur.url=URL.createObjectURL(blob);
-        cur.remote=false; cur.objectUrl=true; cur.blob=blob;
-        return true;
-      })
-      .catch(function(){ return false; });
+    return fetchBlob(cur).then(function(blob){
+      if(!blob || current!==cur) return false;
+      cur.url=URL.createObjectURL(blob);
+      cur.remote=false; cur.objectUrl=true; cur.blob=blob;
+      return true;
+    });
   }
 
   function attachPreview(cur){
@@ -1241,9 +1263,9 @@
           if(stale() || (e2 && e2.code==="cancelled")) throw e2;
           if(!current || !current.remote || state.triedBlob) throw e2;
           state.triedBlob=true;
-          return fetch(current.url)
-            .then(function(r){ if(!r.ok) throw new Error(); return r.blob(); })
+          return fetchBlob(current)
             .then(function(blob){
+              if(!blob) throw e2;
               if(stale()) throw codedError("cancelled");
               current.url=URL.createObjectURL(blob);
               current.remote=false; current.objectUrl=true; current.blob=blob;
