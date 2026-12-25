@@ -6,6 +6,7 @@
 
 **Turn any GIF from X (Twitter) into a WhatsApp animated sticker — free, no app, right in your browser.**
 
+[![Live demo](https://img.shields.io/badge/live-sticker.bremlo.uk-25D366?style=for-the-badge)](https://sticker.bremlo.uk)
 [![License: MIT](https://img.shields.io/badge/license-MIT-25D366?style=for-the-badge)](LICENSE)
 [![No build step](https://img.shields.io/badge/build-none-128C7E?style=for-the-badge)](#development)
 [![Runs in your browser](https://img.shields.io/badge/runs-in%20your%20browser-075E54?style=for-the-badge)](#privacy)
@@ -14,6 +15,8 @@
 </div>
 
 ---
+
+**Live: [sticker.bremlo.uk](https://sticker.bremlo.uk)**
 
 Paste an X post link, copy the GIF, paste it into WhatsApp. It sends as an **animated sticker** and stays in your sticker panel. No app to install, no account, nothing uploaded.
 
