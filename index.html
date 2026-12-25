@@ -527,8 +527,9 @@
 
   function selectMedia(m){
     setStatus("Loading …");
-    // Stream straight from video.twimg.com (CORS mirrors Origin)
-    loadVideo({url:m.url,remote:true});
+    // GIF posts are small MP4s: download as blob first (see loadVideo).
+    // Longer videos stream straight from video.twimg.com (CORS mirrors Origin).
+    loadVideo({url:m.url,remote:true,preferBlob:m.type==="gif"});
   }
 
   /* ---------- Input: file ---------- */
@@ -625,13 +626,11 @@
     var cur={
       kind:"video", url:source.url, remote:!!source.remote,
       objectUrl:!!source.objectUrl, blob:source.blob||null,
-      width:0, height:0, duration:0, corsRetry:false
+      width:0, height:0, duration:0, corsRetry:false, triedBlob:false
     };
     current=cur;
     pi.hidden=true; pi.onload=null; pi.onerror=null; pi.removeAttribute("src");
     pv.hidden=false;
-    if(cur.remote) pv.setAttribute("crossorigin","anonymous");
-    else pv.removeAttribute("crossorigin");
     pv.onloadedmetadata=function(){
       if(current!==cur) return;
       cur.width=pv.videoWidth; cur.height=pv.videoHeight;
@@ -647,11 +646,53 @@
         cur.corsRetry=true;
         pv.removeAttribute("crossorigin");
         pv.src=cur.url;
+        pv.load();
+        return;
+      }
+      // Streaming the remote file failed outright (seen on iOS Safari with
+      // some video.twimg.com GIFs, even without crossorigin): download it
+      // and play the blob instead before giving up.
+      if(cur.remote && !cur.triedBlob){
+        cur.triedBlob=true;
+        fetchAsBlob(cur).then(function(ok){
+          if(current!==cur) return;
+          if(ok) attachPreview(cur);
+          else setStatus("That video could not be read.",true);
+        });
         return;
       }
       setStatus("That video could not be read.",true);
     };
+    // X GIFs are small MP4s. Playing and capturing from a blob is far more
+    // reliable on iOS than streaming video.twimg.com with range requests,
+    // and seeking in the fallback capture needs the whole file anyway.
+    if(source.preferBlob && cur.remote){
+      cur.triedBlob=true;
+      fetchAsBlob(cur).then(function(ok){
+        if(current!==cur) return;
+        if(!ok) cur.triedBlob=false; // streaming may still work
+        attachPreview(cur);
+      });
+    }else attachPreview(cur);
+  }
+
+  function fetchAsBlob(cur){
+    return fetch(cur.url)
+      .then(function(r){ if(!r.ok) throw new Error(); return r.blob(); })
+      .then(function(blob){
+        if(current!==cur) return false;
+        cur.url=URL.createObjectURL(blob);
+        cur.remote=false; cur.objectUrl=true; cur.blob=blob;
+        return true;
+      })
+      .catch(function(){ return false; });
+  }
+
+  function attachPreview(cur){
+    if(cur.remote) pv.setAttribute("crossorigin","anonymous");
+    else pv.removeAttribute("crossorigin");
     pv.src=cur.url;
+    pv.load();
   }
 
   function loadGifBlob(blob){
