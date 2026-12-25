@@ -1,0 +1,14 @@
+{
+  "name": "GIF to WhatsApp",
+  "short_name": "GIF to WhatsApp",
+  "description": "Turn a GIF from X (Twitter) into a WhatsApp animated sticker: paste the post link, long-press to copy the GIF, paste into WhatsApp. Free, no app needed.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b141a",
+  "theme_color": "#0b141a",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

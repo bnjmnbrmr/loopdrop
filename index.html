@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>X GIF to WhatsApp Sticker Converter — Free, No App</title>
+<meta name="description" content="Turn a GIF from X (Twitter) into a WhatsApp animated sticker: paste the post link, long-press to copy the GIF, paste into WhatsApp. Free, no app needed." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="GIF to WhatsApp" />
+<meta name="application-name" content="GIF to WhatsApp" />
+<meta name="apple-mobile-web-app-title" content="GIF to WhatsApp" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f0eb" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12140f" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="mask-icon" href="favicon.svg" color="#128c7e" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="GIF to WhatsApp" />
+<meta property="og:title" content="X GIF to WhatsApp Sticker Converter — Free, No App" />
+<meta property="og:description" content="Turn a GIF from X (Twitter) into a WhatsApp animated sticker: paste the post link, long-press to copy the GIF, paste into WhatsApp. Free, no app needed." />
+<meta property="og:image" content="og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="GIF to WhatsApp logo: a green chat bubble with a loop arrow, next to the words X GIF to WhatsApp Sticker" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="X GIF to WhatsApp Sticker Converter — Free, No App" />
+<meta name="twitter:description" content="Turn a GIF from X (Twitter) into a WhatsApp animated sticker: paste the post link, long-press to copy the GIF, paste into WhatsApp. Free, no app needed." />
+<meta name="twitter:image" content="og-image.png" />
+<meta name="twitter:image:alt" content="GIF to WhatsApp logo: a green chat bubble with a loop arrow, next to the words X GIF to WhatsApp Sticker" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js" />
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.js" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "GIF to WhatsApp",
+      "alternateName": "X GIF to WhatsApp Sticker Converter",
+      "description": "Turn a GIF from X (Twitter) into a WhatsApp animated sticker: paste the post link, long-press to copy the GIF, paste into WhatsApp. Free, no app needed.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Turns GIFs from X (Twitter) posts into WhatsApp animated stickers",
+        "Copy-and-paste flow: long-press the GIF, paste into WhatsApp",
+        "Up to 480 px, 15 fps, endless loop, max 8 MB",
+        "8-second section picker for longer clips",
+        "Runs fully in the browser, no upload, no account"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to turn a GIF from X into a WhatsApp sticker",
+      "description": "Paste an X post link, copy the rebuilt GIF, and paste it into WhatsApp, where it sends as an animated sticker.",
+      "totalTime": "PT1M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Paste the X post link",
+          "text": "Copy the link of the X post that contains the GIF and paste it into the field above. You can also drop in your own GIF or video file instead."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Wait for the GIF",
+          "text": "The tool rebuilds the clip as a looping GIF, up to 480 px at 15 frames per second. For clips longer than 8 seconds, pick the section with the slider."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Long-press and copy",
+          "text": "Long-press the finished GIF and tap Copy."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Paste into WhatsApp and send",
+          "text": "Paste it into the WhatsApp message box and send. It arrives as an animated sticker."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I turn a GIF from X into a WhatsApp sticker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste the X post link above and the tool rebuilds the clip as a looping GIF. Then long-press the GIF, tap Copy, paste it into the WhatsApp message box and send — WhatsApp delivers it as an animated sticker and keeps it in your sticker panel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does a shared WebP sticker show as a static image in WhatsApp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because websites cannot hand stickers to WhatsApp: the share sheet only passes standard file types, and WhatsApp treats a shared WebP as a picture. Copying a GIF and pasting it into the chat is the route WhatsApp itself turns into an animated sticker."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work on iPhone and Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, it works on both. On iPhone, long-press the GIF and tap Copy, then paste it into WhatsApp. On Android, long-press the GIF to copy it, then paste it into the WhatsApp message box the same way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it free? Do I need an app or an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, it is free, and you need neither an app nor an account. Everything runs in your browser tab."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my GIFs uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The conversion happens locally in your browser. The page only contacts a public API to find the media in the X post you paste, and files you drop in never leave your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What quality and size is the GIF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Up to 480 px on the long side at 15 frames per second, looping forever, and at most 8 MB. Clips longer than 8 seconds get a slider so you can pick the 8-second section that becomes the sticker."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
+<script>window.exports = {};</script>
+<script src="https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.js"></script>
+<script>window.__gifenc = window.exports; try { delete window.exports; } catch (e) { window.exports = undefined; }</script>
+<style>
+  :root{
+    --bg:#f2f0eb; --card:#fffdf9; --ink:#171a17; --muted:#6f736d; --line:#dedbd2;
+    --green:#1fa855; --green-press:#178a45; --field:#ffffff;
+    --chat:#0b141a; --bubble:#005c4b;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#12140f; --card:#1b1e18; --ink:#f0f2ec; --muted:#a3a89d; --line:#2e332a; --field:#171a15; }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  main{max-width:560px;margin:0 auto;padding:28px 18px 40px}
+  .brand{display:flex;gap:14px;align-items:flex-start}
+  .logo{flex:none;width:46px;height:46px;margin-top:2px}
+  h1{font-size:26px;line-height:1.15;letter-spacing:-.02em;margin:2px 0 4px;font-weight:750}
+  h1 .arrow{color:var(--green)}
+  .sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+  .brand .sub{margin-bottom:20px;max-width:42ch}
+  .reveal{animation:rise .55s cubic-bezier(.2,.8,.25,1) both}
+  .d1{animation-delay:.05s}.d2{animation-delay:.12s}.d3{animation-delay:.19s}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  form{display:flex;gap:8px}
+  input[type="url"],input[type="text"]{
+    flex:1;min-width:0;min-height:52px;padding:0 16px;font-size:16px;color:var(--ink);
+    background:var(--field);border:1.5px solid var(--line);border-radius:14px;outline:none;
+  }
+  input:focus{border-color:var(--green)}
+  button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  button:active{transform:scale(.98)}
+  button:disabled{opacity:.55;cursor:default;transform:none}
+  .load{
+    min-height:52px;padding:0 20px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);
+    font-weight:650;
+  }
+  .drop{
+    margin-top:10px;width:100%;min-height:56px;padding:14px;border:1.5px dashed var(--line);
+    border-radius:14px;background:transparent;color:var(--muted);font-size:15px;
+    transition:border-color .15s,background .15s,color .15s;
+  }
+  .drop.over{border-color:var(--green);color:var(--ink);background:color-mix(in srgb,var(--green) 8%,transparent)}
+  .picker{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .thumb{
+    width:76px;height:76px;padding:0;border:2.5px solid transparent;border-radius:14px;overflow:hidden;background:#000;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb[aria-pressed="true"]{border-color:var(--green)}
+  .chat{
+    margin-top:24px;background:var(--chat);border-radius:22px;padding:26px 16px 20px;
+    background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:22px 22px;
+  }
+  .bubble{
+    --ar:1;
+    margin-left:auto;width:min(84%,380px,calc(420px * var(--ar)));
+    background:var(--bubble);border-radius:14px 4px 14px 14px;
+    padding:5px;box-shadow:0 2px 6px rgba(0,0,0,.35);position:relative;
+  }
+  .bubble video,.bubble img{
+    display:block;width:100%;height:auto;aspect-ratio:var(--ar);
+    object-fit:cover;border-radius:10px;background:#000;
+  }
+  /* Long-press must open the iOS Copy menu */
+  .bubble img{
+    -webkit-touch-callout:default;
+    -webkit-user-select:auto;user-select:auto;
+  }
+  .meta{
+    position:absolute;right:11px;bottom:10px;
+    display:flex;align-items:center;gap:4px;
+    background:rgba(0,0,0,.45);border-radius:999px;padding:2px 7px;
+    color:rgba(231,255,219,.92);font-size:11.5px;font-variant-numeric:tabular-nums;
+    pointer-events:none;
+  }
+  .meta svg{display:block}
+  .trim{margin-top:14px}
+  .trim input[type="range"]{width:100%;min-height:40px;accent-color:var(--green);margin:0;display:block}
+  .trim-times{
+    display:flex;justify-content:space-between;font-size:12px;color:var(--muted);
+    font-variant-numeric:tabular-nums;margin-top:-4px;
+  }
+  .below{margin-top:20px}
+  .progress{
+    margin:0;text-align:center;color:var(--muted);
+    font-size:14.5px;font-variant-numeric:tabular-nums;
+  }
+  .howto{max-width:340px;margin:0 auto}
+  .howto-title{margin:0 0 10px;font-size:15px;font-weight:650}
+  .howto ol{
+    margin:0;padding:0;list-style:none;counter-reset:step;
+    display:grid;gap:8px;color:var(--muted);font-size:15px;line-height:1.45;
+  }
+  .howto li{counter-increment:step;position:relative;padding-left:30px}
+  .howto li::before{
+    content:counter(step) ".";position:absolute;left:0;top:0;
+    color:var(--green);font-weight:700;font-variant-numeric:tabular-nums;
+  }
+  .howto b{color:var(--ink);font-weight:650}
+  .status{text-align:center;margin:16px 0 0;font-size:15px;font-weight:560}
+  .status:empty{display:none}
+  .status.err{color:#c0392b}
+  @media (prefers-color-scheme: dark){.status.err{color:#ff8a7a}}
+  .capture-video{
+    position:fixed;left:0;bottom:0;width:4px;height:4px;opacity:.01;
+    pointer-events:none;z-index:-1;
+  }
+  .info{margin-top:44px}
+  .info h2{font-size:19px;letter-spacing:-.01em;margin:36px 0 10px;font-weight:700}
+  .info h2:first-child{margin-top:0}
+  .info p{color:var(--muted);margin:0 0 12px;font-size:15px}
+  .info p b{color:var(--ink);font-weight:650}
+  .steps{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;gap:8px;color:var(--muted);font-size:15px;line-height:1.45}
+  .steps li{counter-increment:step;position:relative;padding-left:30px}
+  .steps li::before{content:counter(step) ".";position:absolute;left:0;top:0;color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}
+  .steps b{color:var(--ink);font-weight:650}
+  .faq details{border-top:1px solid var(--line)}
+  .faq details:last-child{border-bottom:1px solid var(--line)}
+  .faq summary{padding:13px 2px;font-weight:620;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--green);font-weight:700;flex:none}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin:0 0 14px}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{animation:none}
+    *{transition:none !important}
+    button:active{transform:none}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="brand reveal">
+    <svg class="logo" width="46" height="46" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M13 62V44l18 6z" fill="#25d366"/><rect x="6" y="4" width="52" height="46" rx="14" fill="#25d366"/><path d="M42.6 24.2A11 11 0 1 1 34.8 16.4" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><path d="M29.6 12.4l9.8 1.4-4.6 8.6z" fill="#fff"/></svg>
+    <div>
+      <h1>X GIF to WhatsApp Sticker</h1>
+      <p class="sub">Paste an X post link, copy the GIF, paste it into WhatsApp. It sends as an animated sticker.</p>
+    </div>
+  </header>
+
+  <form id="form" class="reveal d2">
+    <input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+           placeholder="Paste X post link…" aria-label="X post link" />
+    <button class="load" id="loadBtn" type="submit">Make GIF</button>
+  </form>
+
+  <button class="drop reveal d3" id="drop" type="button">or drop a GIF / video here · Choose file</button>
+  <input id="file" type="file" accept="image/gif,video/mp4,video/quicktime,video/webm,.gif,.mp4,.mov,.webm" hidden />
+
+  <div class="picker" id="picker" hidden></div>
+
+  <section id="result" hidden>
+    <div class="chat">
+      <div class="bubble" id="bubble">
+        <video id="previewVideo" autoplay muted loop playsinline hidden aria-label="Preview of your clip while the GIF is being made"></video>
+        <img id="previewImg" alt="" role="img" aria-label="Your finished GIF — long-press to copy it into WhatsApp" hidden />
+        <div class="meta"><span id="clock"></span>
+          <svg width="16" height="11" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+            <path d="M1 6.5 4.5 10 11 1.5M7.5 10 14 1.5" stroke="#53bdeb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5,0)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="trim" id="trim" hidden>
+      <input id="start" type="range" min="0" max="0" step="0.1" value="0" aria-label="Choose the 8-second section" />
+      <div class="trim-times"><span id="startLabel">0.0 s</span><span id="endLabel">8.0 s</span></div>
+    </div>
+
+    <div class="below">
+      <p class="progress" id="progress" hidden></p>
+      <div class="howto" id="howto" hidden>
+        <p class="howto-title">How it works:</p>
+        <ol>
+          <li>Long-press the GIF → <b>Copy</b></li>
+          <li>Paste it into the WhatsApp message box</li>
+          <li>Send. Done, it's a sticker.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <section class="info" aria-label="About this tool">
+    <h2>What is this?</h2>
+    <p><b>GIF to WhatsApp</b> is a free browser tool that turns GIFs from X (formerly Twitter)
+    into animated WhatsApp stickers. GIFs on X are really silent MP4 videos, so they can't just
+    be saved as GIFs — this tool rebuilds the clip frame by frame as a real, looping GIF
+    (up to <b>480 px</b>, <b>15 fps</b>, max <b>8 MB</b>) that you copy and paste straight into a
+    WhatsApp chat, where it sends as a sticker. No app, no account, and nothing is uploaded:
+    the conversion happens on your device.</p>
+
+    <h2>How it works</h2>
+    <ol class="steps">
+        <li><b>Paste the X post link.</b> Copy the link of the X post that contains the GIF and paste it into the field above. You can also drop in your own GIF or video file instead.</li>
+        <li><b>Wait for the GIF.</b> The tool rebuilds the clip as a looping GIF, up to 480 px at 15 frames per second. For clips longer than 8 seconds, pick the section with the slider.</li>
+        <li><b>Long-press and copy.</b> Long-press the finished GIF and tap Copy.</li>
+        <li><b>Paste into WhatsApp and send.</b> Paste it into the WhatsApp message box and send. It arrives as an animated sticker.</li>
+    </ol>
+
+    <h2>FAQ</h2>
+    <div class="faq">
+        <details>
+          <summary>How do I turn a GIF from X into a WhatsApp sticker?</summary>
+          <p>Paste the X post link above and the tool rebuilds the clip as a looping GIF. Then long-press the GIF, tap Copy, paste it into the WhatsApp message box and send — WhatsApp delivers it as an animated sticker and keeps it in your sticker panel.</p>
+        </details>
+        <details>
+          <summary>Why does a shared WebP sticker show as a static image in WhatsApp?</summary>
+          <p>Because websites cannot hand stickers to WhatsApp: the share sheet only passes standard file types, and WhatsApp treats a shared WebP as a picture. Copying a GIF and pasting it into the chat is the route WhatsApp itself turns into an animated sticker.</p>
+        </details>
+        <details>
+          <summary>Does it work on iPhone and Android?</summary>
+          <p>Yes, it works on both. On iPhone, long-press the GIF and tap Copy, then paste it into WhatsApp. On Android, long-press the GIF to copy it, then paste it into the WhatsApp message box the same way.</p>
+        </details>
+        <details>
+          <summary>Is it free? Do I need an app or an account?</summary>
+          <p>Yes, it is free, and you need neither an app nor an account. Everything runs in your browser tab.</p>
+        </details>
+        <details>
+          <summary>Are my GIFs uploaded to a server?</summary>
+          <p>No. The conversion happens locally in your browser. The page only contacts a public API to find the media in the X post you paste, and files you drop in never leave your device.</p>
+        </details>
+        <details>
+          <summary>What quality and size is the GIF?</summary>
+          <p>Up to 480 px on the long side at 15 frames per second, looping forever, and at most 8 MB. Clips longer than 8 seconds get a slider so you can pick the 8-second section that becomes the sticker.</p>
+        </details>
+    </div>
+  </section>
+
+  <footer>
+    <span>GIF to WhatsApp — paste, copy, sticker.</span>
+    <span>Not affiliated with X or WhatsApp.</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var form=$("form"), linkInput=$("link"), loadBtn=$("loadBtn"), drop=$("drop"), fileInput=$("file");
+  var picker=$("picker"), result=$("result"), bubble=$("bubble"), pv=$("previewVideo"), pi=$("previewImg");
+  var trim=$("trim"), startRange=$("start"), startLabel=$("startLabel"), endLabel=$("endLabel");
+  var progressEl=$("progress"), howtoEl=$("howto");
+  var statusEl=$("status");
+
+  var MAX_SEC=8, MAX_GIF_BYTES=8*1024*1024, SIZE=512;
+  var gifenc=(window.__gifenc && window.__gifenc.GIFEncoder) ? window.__gifenc : null;
+  var hasRvfc = typeof HTMLVideoElement!=="undefined" &&
+                "requestVideoFrameCallback" in HTMLVideoElement.prototype;
+  var current=null;        // {kind:'video'|'gif', url, remote, objectUrl, blob, width, height, duration}
+  var gifBlob=null, previewUrl=null;
+  var gifState="idle"; // idle | encoding | ready | error
+  var encoding=null;       // active run {cancelled, gif, abort, triedBlob}
+
+  var generation=0;        // invalidates stale runs
+  var trimTimer=null;
+  var workerUrlPromise=null;
+
+  function setStatus(msg, isErr){
+    statusEl.textContent=msg||"";
+    statusEl.className="status"+(isErr?" err":"");
+  }
+  function fmtSec(s){ return (Math.round(s*10)/10).toFixed(1)+" s"; }
+  function clock(){
+    var d=new Date();
+    $("clock").textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+  }
+  clock(); setInterval(clock,30000);
+  function tick(){ return new Promise(function(r){ setTimeout(r,0); }); }
+  // Let the browser paint once before a synchronous encoder blocks the thread
+  function paint(){
+    return new Promise(function(r){
+      var done=false;
+      function go(){ if(!done){ done=true; r(); } }
+      if(window.requestAnimationFrame) requestAnimationFrame(function(){ requestAnimationFrame(go); });
+      setTimeout(go,150);
+    });
+  }
+  function codedError(code){ var e=new Error(code); e.code=code; return e; }
+
+  /* ---------- Input: X link ---------- */
+
+  function parseStatusId(text){
+    var m=String(text||"").match(/status(?:es)?\/(\d{5,})/);
+    if(m) return m[1];
+    m=String(text||"").trim().match(/^(\d{10,})$/);
+    return m?m[1]:null;
+  }
+
+  function mediaFromFx(data){
+    var tweet=data && data.tweet;
+    if(!tweet || !tweet.media) return [];
+    var all=tweet.media.all||tweet.media.videos||[];
+    return all.filter(function(m){return m.type==="gif"||m.type==="video";})
+      .map(function(m){return {url:m.url,thumb:m.thumbnail_url,width:m.width,height:m.height,type:m.type};});
+  }
+  function mediaFromVx(data){
+    var ext=(data && data.media_extended)||[];
+    return ext.filter(function(m){return m.type==="gif"||m.type==="video";})
+      .map(function(m){return {url:m.url,thumb:m.thumbnail_url,width:m.size&&m.size.width,height:m.size&&m.size.height,type:m.type};});
+  }
+
+  function fetchJson(url){
+    return fetch(url).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.json();
+    });
+  }
+
+  function loadFromLink(text){
+    var direct=String(text||"").trim().match(/https?:\/\/\S+\.(mp4|gif)(\?\S*)?$/i);
+    if(direct && !/status\//.test(text)){ loadFromDirectUrl(direct[0],direct[1]); return; }
+    var id=parseStatusId(text);
+    if(!id){ setStatus("That doesn't look like an X post link.",true); return; }
+    setStatus("Loading …"); loadBtn.disabled=true; picker.hidden=true; picker.innerHTML="";
+    fetchJson("https://api.fxtwitter.com/status/"+id)
+      .then(function(d){ var m=mediaFromFx(d); if(!m.length) throw new Error("empty"); return m; })
+      .catch(function(){
+        return fetchJson("https://api.vxtwitter.com/Twitter/status/"+id)
+          .then(function(d){ return mediaFromVx(d); });
+      })
+      .then(function(media){
+        loadBtn.disabled=false;
+        if(!media.length){ setStatus("No GIF in this post.",true); return; }
+        if(media.length>1) showPicker(media);
+        selectMedia(media[0]);
+      })
+      .catch(function(){
+        loadBtn.disabled=false;
+        setStatus("Post not found. Is it public?",true);
+      });
+  }
+
+  function loadFromDirectUrl(url,ext){
+    if(/gif/i.test(ext)){
+      setStatus("Loading …"); loadBtn.disabled=true;
+      fetch(url).then(function(r){ if(!r.ok) throw new Error(); return r.blob(); })
+        .then(function(blob){ loadBtn.disabled=false; loadGifBlob(blob); })
+        .catch(function(){ loadBtn.disabled=false; setStatus("That file could not be loaded.",true); });
+    }else{
+      setStatus("Loading …");
+      loadVideo({url:url,remote:true});
+    }
+  }
+
+  function showPicker(media){
+    picker.hidden=false; picker.innerHTML="";
+    media.forEach(function(m,i){
+      var b=document.createElement("button");
+      b.type="button"; b.className="thumb";
+      b.setAttribute("aria-pressed", i===0?"true":"false");
+      b.setAttribute("aria-label","Choose GIF "+(i+1));
+      var img=document.createElement("img"); img.src=m.thumb||""; img.alt="";
+      b.appendChild(img);
+      b.addEventListener("click",function(){
+        Array.prototype.forEach.call(picker.children,function(c){c.setAttribute("aria-pressed","false");});
+        b.setAttribute("aria-pressed","true");
+        selectMedia(m);
+      });
+      picker.appendChild(b);
+    });
+  }
+
+  function selectMedia(m){
+    setStatus("Loading …");
+    // Stream straight from video.twimg.com (CORS mirrors Origin)
+    loadVideo({url:m.url,remote:true});
+  }
+
+  /* ---------- Input: file ---------- */
+
+  function loadFile(file){
+    if(!file) return;
+    picker.hidden=true; picker.innerHTML="";
+    if(file.type==="image/gif" || /\.gif$/i.test(file.name)) loadGifBlob(file);
+    else if(/^video\//.test(file.type) || /\.(mp4|mov|webm)$/i.test(file.name))
+      loadVideo({url:URL.createObjectURL(file),objectUrl:true,blob:file});
+    else setStatus("Please choose a GIF or video.",true);
+  }
+
+  function abortEncoding(){
+    if(encoding && encoding.abort) encoding.abort();
+    encoding=null;
+  }
+
+  function clearOutputs(){
+    gifBlob=null;
+    gifState="idle";
+    if(previewUrl){ URL.revokeObjectURL(previewUrl); previewUrl=null; }
+  }
+
+  function resetCurrent(){
+    abortEncoding();
+    generation++;
+    if(trimTimer){ clearTimeout(trimTimer); trimTimer=null; }
+    if(current && current.objectUrl && current.url) URL.revokeObjectURL(current.url);
+    current=null;
+    clearOutputs();
+    startRange.value="0";
+    updateUI();
+  }
+
+  // Progress while encoding, then the step-by-step hint.
+  function updateUI(pct){
+    if(gifState==="encoding"){
+      progressEl.hidden=false;
+      progressEl.textContent="Making your GIF …"+
+        (typeof pct==="number" ? " "+pct+" %" : "");
+      howtoEl.hidden=true;
+    }else if(gifState==="ready"){
+      progressEl.hidden=true;
+      howtoEl.hidden=false;
+    }else{
+      progressEl.hidden=true;
+      howtoEl.hidden=true;
+    }
+  }
+
+  // While encoding, the source plays as a placeholder;
+  // afterwards the bubble shows the exact finished GIF file.
+  function showSourcePreview(){
+    if(!current) return;
+    if(current.kind==="video"){
+      pi.hidden=true; pi.removeAttribute("src");
+      pv.hidden=false;
+      pv.play().catch(function(){});
+    }else{
+      pv.hidden=true;
+      pi.src=current.url;
+      pi.hidden=false;
+    }
+  }
+  function showGifPreview(blob){
+    if(previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl=URL.createObjectURL(blob);
+    pi.src=previewUrl;
+    pi.hidden=false;
+    pv.hidden=true;
+    pv.pause();
+  }
+
+  function showResult(){
+    result.hidden=false;
+    if(current.width && current.height)
+      bubble.style.setProperty("--ar",(current.width/current.height).toFixed(4));
+    result.classList.remove("reveal"); void result.offsetWidth; result.classList.add("reveal");
+    var long=current.kind==="video" && current.duration>MAX_SEC+0.05;
+    trim.hidden=!long;
+    if(long){
+      startRange.max=Math.max(0,current.duration-MAX_SEC).toFixed(1);
+      updateTrimLabels();
+    }
+    setStatus("");
+    result.scrollIntoView({behavior:"smooth",block:"nearest"});
+    prepare();
+  }
+
+  function loadVideo(source){
+    resetCurrent();
+    var cur={
+      kind:"video", url:source.url, remote:!!source.remote,
+      objectUrl:!!source.objectUrl, blob:source.blob||null,
+      width:0, height:0, duration:0, corsRetry:false
+    };
+    current=cur;
+    pi.hidden=true; pi.onload=null; pi.onerror=null; pi.removeAttribute("src");
+    pv.hidden=false;
+    if(cur.remote) pv.setAttribute("crossorigin","anonymous");
+    else pv.removeAttribute("crossorigin");
+    pv.onloadedmetadata=function(){
+      if(current!==cur) return;
+      cur.width=pv.videoWidth; cur.height=pv.videoHeight;
+      cur.duration=isFinite(pv.duration)?pv.duration:0;
+      showResult();
+      pv.play().catch(function(){});
+    };
+    pv.onerror=function(){
+      if(current!==cur) return;
+      // Host without CORS: reload the preview without crossorigin;
+      // encoding then tries the blob fallback.
+      if(cur.remote && pv.getAttribute("crossorigin") && !cur.corsRetry){
+        cur.corsRetry=true;
+        pv.removeAttribute("crossorigin");
+        pv.src=cur.url;
+        return;
+      }
+      setStatus("That video could not be read.",true);
+    };
+    pv.src=cur.url;
+  }
+
+  function loadGifBlob(blob){
+    resetCurrent();
+    var cur={
+      kind:"gif", url:URL.createObjectURL(blob), remote:false,
+      objectUrl:true, blob:blob, width:0, height:0, duration:0
+    };
+    current=cur;
+    pv.hidden=true; pv.pause(); pv.onloadedmetadata=null; pv.onerror=null; pv.removeAttribute("src");
+    pi.hidden=false;
+    pi.onload=function(){
+      if(current!==cur) return;
+      cur.width=pi.naturalWidth; cur.height=pi.naturalHeight;
+      showResult();
+    };
+    pi.onerror=function(){ if(current===cur) setStatus("That GIF could not be read.",true); };
+    pi.src=cur.url;
+  }
+
+  form.addEventListener("submit",function(e){ e.preventDefault(); loadFromLink(linkInput.value); });
+  drop.addEventListener("click",function(){ fileInput.click(); });
+  fileInput.addEventListener("change",function(){ loadFile(fileInput.files[0]); fileInput.value=""; });
+
+  ["dragenter","dragover"].forEach(function(ev){
+    document.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    document.addEventListener(ev,function(e){ e.preventDefault(); if(ev==="drop"||e.target===document) drop.classList.remove("over"); });
+  });
+  document.addEventListener("drop",function(e){
+    drop.classList.remove("over");
+    var f=e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if(f) loadFile(f);
+    else {
+      var t=e.dataTransfer && e.dataTransfer.getData("text");
+      if(t){ linkInput.value=t.trim(); loadFromLink(t); }
+    }
+  });
+  document.addEventListener("paste",function(e){
+    var items=(e.clipboardData&&e.clipboardData.files)||[];
+    if(items.length){ e.preventDefault(); loadFile(items[0]); return; }
+    var t=e.clipboardData && e.clipboardData.getData("text");
+    if(t && parseStatusId(t)){ e.preventDefault(); linkInput.value=t.trim(); loadFromLink(t); }
+  });
+
+  function updateTrimLabels(){
+    var start=parseFloat(startRange.value)||0;
+    startLabel.textContent=fmtSec(start);
+    endLabel.textContent=fmtSec(start+MAX_SEC);
+  }
+  startRange.addEventListener("input",function(){
+    updateTrimLabels();
+    if(current && current.kind==="video"){ try{ pv.currentTime=parseFloat(startRange.value)||0; }catch(e){} }
+    // Encode the new section once the slider rests briefly
+    abortEncoding();
+    generation++;
+    clearOutputs();
+    gifState="encoding";
+    showSourcePreview();
+    updateUI();
+    if(trimTimer) clearTimeout(trimTimer);
+    trimTimer=setTimeout(function(){ trimTimer=null; prepare(); },450);
+  });
+
+  /* ---------- Frame capture (512×512, contain, transparent) ---------- */
+
+  function containRect(w,h){
+    var scale=Math.min(SIZE/w,SIZE/h);
+    var cw=Math.max(2,Math.round(w*scale)), ch=Math.max(2,Math.round(h*scale));
+    return {x:Math.floor((SIZE-cw)/2), y:Math.floor((SIZE-ch)/2), w:cw, h:ch};
+  }
+
+  // Border alpha 1 instead of 0: invisible, but keeps frames
+  // at full 512 size.
+  function fixBorderAlpha(data,rect){
+    if(rect.x===0 && rect.y===0 && rect.w===SIZE && rect.h===SIZE) return;
+    var y,x,o;
+    function row(y,x0,x1){
+      o=(y*SIZE+x0)*4+3;
+      for(x=x0;x<x1;x++,o+=4) if(data[o]===0) data[o]=1;
+    }
+    for(y=0;y<rect.y;y++) row(y,0,SIZE);
+    for(y=rect.y+rect.h;y<SIZE;y++) row(y,0,SIZE);
+    if(rect.x>0 || rect.x+rect.w<SIZE){
+      for(y=rect.y;y<rect.y+rect.h;y++){
+        row(y,0,rect.x);
+        row(y,rect.x+rect.w,SIZE);
+      }
+    }
+  }
+
+  function makeContainCanvas(){
+    var canvas=document.createElement("canvas");
+    canvas.width=SIZE; canvas.height=SIZE;
+    var ctx=canvas.getContext("2d",{willReadFrequently:true});
+    return {
+      draw:function(source,rect){
+        ctx.clearRect(0,0,SIZE,SIZE);
+        ctx.drawImage(source,rect.x,rect.y,rect.w,rect.h);
+        var data=ctx.getImageData(0,0,SIZE,SIZE).data;
+        fixBorderAlpha(data,rect);
+        return data;
+      }
+    };
+  }
+
+  function makeCaptureVideo(){
+    var v=document.createElement("video");
+    v.muted=true; v.setAttribute("muted","");
+    v.playsInline=true; v.setAttribute("playsinline","");
+    v.preload="auto";
+    v.className="capture-video";
+    v.setAttribute("aria-hidden","true");
+    if(current.remote) v.setAttribute("crossorigin","anonymous");
+    document.body.appendChild(v);
+    v.src=current.url;
+    return v;
+  }
+
+  function removeCaptureVideo(video){
+    try{ video.pause(); }catch(e){}
+    video.onloadedmetadata=null; video.onerror=null; video.onended=null; video.onplaying=null;
+    video.removeAttribute("src");
+    try{ video.load(); }catch(e){}
+    if(video.parentNode) video.parentNode.removeChild(video);
+  }
+
+  // Normal path: grab frames during playback (2x speed,
+  // requestVideoFrameCallback), no seeking per frame.
+  function capturePlayback(opts,state,onProgress){
+    return new Promise(function(resolve,reject){
+      var start=opts.start, fps=opts.fps;
+      var dur=Math.min(opts.maxSec,Math.max(0.1,(current.duration||opts.maxSec)-start));
+      var target=Math.max(2,Math.round(dur*fps));
+      var rect=containRect(current.width,current.height);
+      var video=makeCaptureVideo();
+      var contain=makeContainCanvas();
+      var frames=[], nextSample=start, settled=false, timer=null;
+
+      function settle(fn,val){
+        if(settled) return; settled=true;
+        if(timer) clearTimeout(timer);
+        removeCaptureVideo(video);
+        fn(val);
+      }
+      function finish(){
+        // Fill missing slots with the last frame: duration stays exact
+        while(frames.length>=2 && frames.length<target)
+          frames.push(frames[frames.length-1]);
+        if(frames.length>=2)
+          settle(resolve,{frames:frames,width:SIZE,height:SIZE,rect:rect,fps:fps,delay:Math.round(1000/fps)});
+        else settle(reject,codedError("capture"));
+      }
+      state.abort=function(){ state.cancelled=true; settle(reject,codedError("cancelled")); };
+
+      function onFrame(now,meta){
+        if(settled || state.cancelled) return;
+        var t=meta.mediaTime, data=null, fills=0;
+        try{
+          // On jank, reuse the same frame instead of skipping slots,
+          // otherwise the GIF would run too fast.
+          while(frames.length<target && t>=nextSample-0.001 && fills<30){
+            if(!data) data=contain.draw(video,rect);
+            frames.push(data);
+            nextSample+=1/fps;
+            fills++;
+          }
+        }catch(e){ settle(reject,codedError("cors")); return; }
+        onProgress(Math.min(1,Math.max(frames.length/target,(t-start)/dur)));
+        if(frames.length>=target || t>=start+dur-0.001){ finish(); return; }
+        video.requestVideoFrameCallback(onFrame);
+      }
+
+      video.onerror=function(){ settle(reject,codedError(current.remote?"load":"capture")); };
+      video.onended=function(){
+        if(settled) return;
+        try{
+          if(frames.length<target && video.readyState>=2)
+            frames.push(contain.draw(video,rect));
+        }catch(e){ settle(reject,codedError("cors")); return; }
+        finish();
+      };
+
+      function begin(){
+        if(settled || state.cancelled) return;
+        // Safety net: playback time (dur/2) + buffer
+        timer=setTimeout(function(){
+          if(frames.length>=2) finish();
+          else settle(reject,codedError("capture"));
+        },dur*500+10000);
+        video.playbackRate=2;
+        video.onplaying=function(){ if(video.playbackRate!==2) video.playbackRate=2; };
+        video.requestVideoFrameCallback(onFrame);
+        var p=video.play();
+        if(p && p.catch) p.catch(function(){ settle(reject,codedError("capture")); });
+      }
+
+      function seekStart(){
+        if(settled) return;
+        if(start<=0.01){ begin(); return; }
+        var done=false;
+        function go(){
+          if(done) return; done=true;
+          video.removeEventListener("seeked",go);
+          begin();
+        }
+        video.addEventListener("seeked",go);
+        setTimeout(go,1500);
+        try{ video.currentTime=start; }catch(e){ go(); }
+      }
+
+      setTimeout(function(){
+        if(!settled && video.readyState<1)
+          settle(reject,codedError(current.remote?"load":"capture"));
+      },15000);
+      if(video.readyState>=1) seekStart();
+      else video.onloadedmetadata=seekStart;
+    });
+  }
+
+  function seekTo(video,t){
+    return new Promise(function(resolve){
+      var done=false;
+      function finish(){ if(!done){ done=true; video.removeEventListener("seeked",finish); resolve(); } }
+      video.addEventListener("seeked",finish);
+      setTimeout(finish,1200);
+      try{ video.currentTime=t; }catch(e){ finish(); }
+    });
+  }
+
+  // Fallback without requestVideoFrameCallback: seeking, throttled.
+  function captureSeek(opts,state,onProgress){
+    return new Promise(function(resolve,reject){
+      var start=opts.start, fps=opts.fps;
+      var dur=Math.min(opts.maxSec,Math.max(0.1,(current.duration||opts.maxSec)-start));
+      var target=Math.max(2,Math.round(dur*fps));
+      var rect=containRect(current.width,current.height);
+      var video=makeCaptureVideo();
+      var contain=makeContainCanvas();
+      var frames=[], settled=false;
+
+      function settle(fn,val){
+        if(settled) return; settled=true;
+        removeCaptureVideo(video);
+        fn(val);
+      }
+      state.abort=function(){ state.cancelled=true; settle(reject,codedError("cancelled")); };
+      video.onerror=function(){ settle(reject,codedError(current.remote?"load":"capture")); };
+
+      function run(){
+        var i=0;
+        (function next(){
+          if(settled || state.cancelled) return;
+          if(i>=target){
+            if(frames.length>=2)
+              settle(resolve,{frames:frames,width:SIZE,height:SIZE,rect:rect,fps:fps,delay:Math.round(1000/fps)});
+            else settle(reject,codedError("capture"));
+            return;
+          }
+          seekTo(video,start+i/fps).then(function(){
+            if(settled || state.cancelled) return;
+            try{ frames.push(contain.draw(video,rect)); }
+            catch(e){ settle(reject,codedError("cors")); return; }
+            i++;
+            onProgress(i/target);
+            next();
+          });
+        })();
+      }
+
+      setTimeout(function(){
+        if(!settled && video.readyState<1)
+          settle(reject,codedError(current.remote?"load":"capture"));
+      },15000);
+      if(video.readyState>=1) run();
+      else video.onloadedmetadata=function(){ if(!settled) run(); };
+    });
+  }
+
+  // Source is a real GIF: sample frames via ImageDecoder at 15 fps
+  function captureGifSource(state,onProgress){
+    if(typeof ImageDecoder==="undefined") return Promise.reject(codedError("decoder"));
+    var blob=current.blob;
+    return blob.arrayBuffer().then(function(buf){
+      if(state.cancelled) throw codedError("cancelled");
+      var decoder;
+      try{ decoder=new ImageDecoder({data:buf,type:"image/gif"}); }
+      catch(e){ throw codedError("decoder"); }
+      state.abort=function(){ state.cancelled=true; };
+      var contain=makeContainCanvas();
+      var frames=[], rect=null, t=0, nextSample=0;
+      return decoder.tracks.ready.then(function(){
+        var track=decoder.tracks.selectedTrack;
+        var count=track?track.frameCount:0;
+        if(!count) throw codedError("capture");
+        var i=0;
+        function next(){
+          if(state.cancelled) throw codedError("cancelled");
+          if(i>=count || t>=MAX_SEC || frames.length>=MAX_SEC*15) return null;
+          return decoder.decode({frameIndex:i}).then(function(res){
+            var image=res.image;
+            var dur=image.duration ? image.duration/1e6 : 0.1;
+            if(!rect) rect=containRect(image.displayWidth||image.codedWidth,
+                                        image.displayHeight||image.codedHeight);
+            while(nextSample<t+dur-0.001 && frames.length<MAX_SEC*15){
+              frames.push(contain.draw(image,rect));
+              nextSample+=1/15;
+            }
+            image.close();
+            t+=dur; i++;
+            onProgress(Math.min(1,i/count));
+            return next();
+          });
+        }
+        return next();
+      }).then(function(){
+        try{ decoder.close(); }catch(e){}
+        if(frames.length===1) frames.push(frames[0]);
+        if(frames.length<2) throw codedError("capture");
+        return {frames:frames,width:SIZE,height:SIZE,rect:rect,fps:15,delay:67};
+      },function(e){
+        try{ decoder.close(); }catch(err){}
+        throw e;
+      });
+    });
+  }
+
+  /* ---------- GIF encoding ----------
+     The finished GIF is long-pressed and copied on this page;
+     WhatsApp itself turns it into a sticker when pasted.
+     480 px, 15 fps, 160 colors; above 8 MB step down gradually,
+     reusing the stored frames, without capturing again. */
+
+  var GIF_LADDER=[
+    {max:480, fps:15, colors:160},
+    {max:400, fps:12, colors:128},
+    {max:320, fps:10, colors:96},
+    {max:256, fps:8,  colors:64}
+  ];
+
+  function gifDims(cap,attempt){
+    var rect=cap.rect;
+    var scale=Math.min(1,attempt.max/Math.max(rect.w,rect.h));
+    return {
+      w:Math.max(2,Math.round(rect.w*scale/2)*2),
+      h:Math.max(2,Math.round(rect.h*scale/2)*2)
+    };
+  }
+
+  // Frame selection + delays for one ladder step. Delays are
+  // rounded cumulatively to hundredths (GIF only allows 10 ms steps)
+  // so total duration is exact: 15 fps = 70/60/70... ms, not a fixed 70.
+  function gifTiming(cap,attempt){
+    var fps=Math.min(attempt.fps,cap.fps);
+    var count=Math.max(2,Math.round(cap.frames.length*fps/cap.fps));
+    var idx=[], delays=[], i;
+    for(i=0;i<count;i++){
+      idx.push(Math.min(cap.frames.length-1,Math.round(i*cap.fps/fps)));
+      delays.push(Math.max(20,
+        (Math.round((i+1)*100/fps)-Math.round(i*100/fps))*10));
+    }
+    return {fps:fps,idx:idx,delays:delays};
+  }
+
+  function makeScaler(cap,dims){
+    var rect=cap.rect;
+    var src=document.createElement("canvas"); src.width=SIZE; src.height=SIZE;
+    var sctx=src.getContext("2d");
+    var dst=document.createElement("canvas"); dst.width=dims.w; dst.height=dims.h;
+    var dctx=dst.getContext("2d",{willReadFrequently:true});
+    dctx.imageSmoothingEnabled=true;
+    dctx.imageSmoothingQuality="high";
+    return function(frame){
+      sctx.putImageData(new ImageData(frame,SIZE,SIZE),0,0);
+      dctx.clearRect(0,0,dims.w,dims.h);
+      dctx.drawImage(src,rect.x,rect.y,rect.w,rect.h,0,0,dims.w,dims.h);
+      return dctx.getImageData(0,0,dims.w,dims.h).data;
+    };
+  }
+
+  function encodeGifAttempt(cap,attempt,state,onProgress){
+    var dims=gifDims(cap,attempt);
+    var timing=gifTiming(cap,attempt);
+    var scaleFrame=makeScaler(cap,dims);
+    if(!gifenc) return encodeGifJs(cap,dims,timing,scaleFrame,state,onProgress);
+    var enc=gifenc.GIFEncoder();
+    var i=0;
+    function step(){
+      var end=Math.min(timing.idx.length,i+6);
+      for(;i<end;i++){
+        if(state.cancelled) throw codedError("cancelled");
+        var rgba=scaleFrame(cap.frames[timing.idx[i]]);
+        var palette=gifenc.quantize(rgba,attempt.colors);
+        var index=gifenc.applyPalette(rgba,palette);
+        enc.writeFrame(index,dims.w,dims.h,{
+          palette:palette,
+          delay:timing.delays[i],
+          // repeat:0 on the first frame writes the
+          // NETSCAPE2.0 loop extension: endless loop, otherwise
+          // the GIF plays once and looks static.
+          repeat:i===0?0:-1,
+          dispose:2
+        });
+      }
+      onProgress(i/timing.idx.length);
+      if(i<timing.idx.length) return tick().then(step);
+      enc.finish();
+      return new Blob([enc.bytes()],{type:"image/gif"});
+    }
+    return Promise.resolve().then(step);
+  }
+
+  function getWorkerUrl(){
+    if(!workerUrlPromise){
+      workerUrlPromise=fetch("https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.worker.js")
+        .then(function(r){ if(!r.ok) throw new Error(); return r.text(); })
+        .then(function(code){ return URL.createObjectURL(new Blob([code],{type:"text/javascript"})); })
+        .catch(function(){ return "https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.worker.js"; });
+    }
+    return workerUrlPromise;
+  }
+
+  // Only if gifenc fails to load: gif.js without dithering, repeat:0 = loop
+  function encodeGifJs(cap,dims,timing,scaleFrame,state,onProgress){
+    if(typeof GIF==="undefined") return Promise.reject(codedError("encoder"));
+    return getWorkerUrl().then(function(workerUrl){
+      return new Promise(function(resolve,reject){
+        var gif=new GIF({
+          workers:4, quality:16, width:dims.w, height:dims.h,
+          repeat:0, dither:false, workerScript:workerUrl
+        });
+        state.gif=gif;
+        var canvas=document.createElement("canvas");
+        canvas.width=dims.w; canvas.height=dims.h;
+        var ctx=canvas.getContext("2d",{willReadFrequently:true});
+        timing.idx.forEach(function(frameIdx,i){
+          var rgba=scaleFrame(cap.frames[frameIdx]);
+          var img=ctx.createImageData(dims.w,dims.h);
+          img.data.set(rgba);
+          ctx.putImageData(img,0,0);
+          gif.addFrame(canvas,{copy:true,delay:timing.delays[i],dither:false});
+        });
+        gif.on("progress",onProgress);
+        gif.on("finished",function(blob){
+          if(state.cancelled) reject(codedError("cancelled"));
+          else resolve(blob);
+        });
+        if(state.cancelled){ try{ gif.abort(); }catch(e){} reject(codedError("cancelled")); return; }
+        gif.render();
+      });
+    });
+  }
+
+  function encodeGifLadder(cap,state,onProgress){
+    var i=0;
+    function attempt(){
+      if(state.cancelled) return Promise.reject(codedError("cancelled"));
+      var a=GIF_LADDER[i];
+      return encodeGifAttempt(cap,a,state,onProgress).then(function(blob){
+        if(blob.size<=MAX_GIF_BYTES || i>=GIF_LADDER.length-1) return blob;
+        // Far over budget: skip steps whose estimated size
+        // (area x fps) would clearly miss the target too.
+        var dims=gifDims(cap,a), area=dims.w*dims.h, fps=Math.min(a.fps,cap.fps);
+        i++;
+        while(i<GIF_LADDER.length-1){
+          var nd=gifDims(cap,GIF_LADDER[i]);
+          var est=blob.size*(nd.w*nd.h/area)*(Math.min(GIF_LADDER[i].fps,cap.fps)/fps);
+          if(est<=MAX_GIF_BYTES*1.15) break;
+          i++;
+        }
+        return attempt();
+      },function(e){
+        // Encoder error on one step: try the next step,
+        // unless it was a cancel or the last step.
+        if(state.cancelled || (e && e.code==="cancelled") || i>=GIF_LADDER.length-1) throw e;
+        i++;
+        return attempt();
+      });
+    }
+    return attempt();
+  }
+
+  /* ---------- Preparation: capture -> GIF ---------- */
+
+  function prepare(){
+    if(!current) return;
+    abortEncoding();
+    var gen=++generation;
+    clearOutputs();
+    gifState="encoding";
+    showSourcePreview();
+
+    var lastPct=-1;
+    function progress(p){
+      if(gen!==generation) return;
+      var pct=Math.round(Math.min(1,Math.max(0,p))*100);
+      if(pct===lastPct) return;
+      lastPct=pct;
+      updateUI(pct);
+    }
+    updateUI();
+    progress(0);
+
+    var state={cancelled:false,gif:null,abort:null,triedBlob:false};
+    encoding=state;
+    var start=parseFloat(startRange.value)||0;
+    var isGifSource=current.kind==="gif";
+
+    function stale(){ return gen!==generation || state.cancelled; }
+
+    function capture(){
+      if(isGifSource)
+        return captureGifSource(state,function(p){ progress(p*0.45); });
+      var opts=hasRvfc
+        ? {start:start,fps:15,maxSec:MAX_SEC}
+        : {start:start,fps:10,maxSec:6};
+      var fn=hasRvfc ? capturePlayback : captureSeek;
+      return fn(opts,state,function(p){ progress(p*0.45); });
+    }
+
+    function captureWithFallback(){
+      return capture().catch(function(e){
+        if(stale() || (e && e.code==="cancelled")) throw e;
+        // Remote without CORS: fetch once as blob and retry
+        if(current && current.remote && !state.triedBlob && e && (e.code==="cors" || e.code==="load")){
+          state.triedBlob=true;
+          return fetch(current.url)
+            .then(function(r){ if(!r.ok) throw new Error(); return r.blob(); })
+            .then(function(blob){
+              if(stale()) throw codedError("cancelled");
+              current.url=URL.createObjectURL(blob);
+              current.remote=false; current.objectUrl=true; current.blob=blob;
+              lastPct=-1; progress(0);
+              return capture();
+            });
+        }
+        throw e;
+      });
+    }
+
+    captureWithFallback().then(function(cap){
+      if(stale()) return null;
+      return encodeGifLadder(cap,state,function(p){ progress(0.45+p*0.55); });
+    }).then(function(blob){
+      if(stale() || !blob) return;
+      gifBlob=blob; gifState="ready";
+      showGifPreview(blob);
+      updateUI();
+    }).catch(function(e){
+      if(stale() || (e && e.code==="cancelled")) return;
+      if(isGifSource && current.blob){
+        // Source already is a GIF: when in doubt, show the original.
+        gifBlob=current.blob; gifState="ready";
+        showSourcePreview();
+        updateUI();
+        return;
+      }
+      gifState="error";
+      updateUI();
+      setStatus("Making the GIF failed. Please try again.",true);
+    }).then(function(){
+      if(encoding===state) encoding=null;
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
