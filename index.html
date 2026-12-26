@@ -55,7 +55,7 @@
       "featureList": [
         "Turns GIFs from X (Twitter) posts into WhatsApp animated stickers",
         "Copy-and-paste flow: press and hold the finished GIF, tap Copy, paste into WhatsApp",
-        "Up to 480 px, 15 fps, endless loop, max 8 MB",
+        "Square, up to 512 px and 15 fps, endless loop",
         "8-second section picker for longer clips",
         "Save GIF fallback for WhatsApp's Create sticker",
         "Runs fully in the browser, no upload, no account"
@@ -239,7 +239,7 @@
   .bubble video{animation:mediaIn .55s var(--ease) both}
   @keyframes mediaIn{from{opacity:0}to{opacity:1}}
   /* Long-press must open the iOS/Android Copy menu on the finished GIF */
-  .bubble img{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto;-webkit-user-drag:auto}
+  .bubble img{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto;-webkit-user-drag:auto;background:transparent}
   .meta{
     position:absolute;right:11px;bottom:10px;
     display:flex;align-items:center;gap:4px;
@@ -417,7 +417,7 @@
   var howtoSteps=$("howtoSteps"), howtoNote=$("howtoNote"), saveBtn=$("saveBtn");
   var statusEl=$("status");
 
-  var MAX_SEC=8, MAX_GIF_BYTES=8*1024*1024, SIZE=512;
+  var MAX_SEC=8, MAX_GIF_BYTES=1024*1024, SIZE=512;
   var gifenc=(window.__gifenc && window.__gifenc.GIFEncoder) ? window.__gifenc : null;
   var hasRvfc = typeof HTMLVideoElement!=="undefined" &&
                 "requestVideoFrameCallback" in HTMLVideoElement.prototype;
@@ -659,6 +659,8 @@
   // While encoding, the source plays as a placeholder;
   // afterwards the bubble shows the exact finished GIF file.
   function showSourcePreview(){
+    if(current && current.width && current.height)
+      bubble.style.setProperty("--ar",(current.width/current.height).toFixed(4));
     if(!current) return;
     if(current.kind==="video"){
       pi.hidden=true; pi.removeAttribute("src");
@@ -673,6 +675,7 @@
   function showGifPreview(blob){
     if(previewUrl) URL.revokeObjectURL(previewUrl);
     previewUrl=URL.createObjectURL(blob);
+    bubble.style.setProperty("--ar","1");
     pi.src=previewUrl;
     pi.hidden=false;
     pv.hidden=true;
@@ -1075,23 +1078,19 @@
      The finished GIF is shown in the preview as a real animated image:
      press and hold it, tap Copy, paste into WhatsApp. WhatsApp turns the
      pasted GIF into a sticker; the system copy keeps every frame.
-     480 px, 15 fps, 160 colors; above 8 MB step down gradually,
-     reusing the stored frames, without capturing again. */
+     Square 512 px, up to 15 fps, rounded transparent corners; above
+     1 MB step down gradually, reusing the stored frames. */
 
   var GIF_LADDER=[
-    {max:480, fps:15, colors:160},
-    {max:400, fps:12, colors:128},
-    {max:320, fps:10, colors:96},
-    {max:256, fps:8,  colors:64}
+    {max:512, fps:15, colors:128},
+    {max:512, fps:12, colors:96},
+    {max:512, fps:10, colors:64},
+    {max:384, fps:10, colors:64},
+    {max:320, fps:8,  colors:48}
   ];
 
   function gifDims(cap,attempt){
-    var rect=cap.rect;
-    var scale=Math.min(1,attempt.max/Math.max(rect.w,rect.h));
-    return {
-      w:Math.max(2,Math.round(rect.w*scale/2)*2),
-      h:Math.max(2,Math.round(rect.h*scale/2)*2)
-    };
+    return {w:attempt.max, h:attempt.max};
   }
 
   // Frame selection + delays for one ladder step. Delays are
@@ -1109,7 +1108,18 @@
     return {fps:fps,idx:idx,delays:delays};
   }
 
+  function roundedPath(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+
   function makeScaler(cap,dims){
+    var k=dims.w/SIZE;
     var rect=cap.rect;
     var src=document.createElement("canvas"); src.width=SIZE; src.height=SIZE;
     var sctx=src.getContext("2d");
@@ -1120,7 +1130,11 @@
     return function(frame){
       sctx.putImageData(new ImageData(frame,SIZE,SIZE),0,0);
       dctx.clearRect(0,0,dims.w,dims.h);
-      dctx.drawImage(src,rect.x,rect.y,rect.w,rect.h,0,0,dims.w,dims.h);
+      dctx.save();
+      roundedPath(dctx,rect.x*k,rect.y*k,rect.w*k,rect.h*k,Math.min(rect.w,rect.h)*k*0.09);
+      dctx.clip();
+      dctx.drawImage(src,0,0,dims.w,dims.h);
+      dctx.restore();
       return dctx.getImageData(0,0,dims.w,dims.h).data;
     };
   }
@@ -1139,9 +1153,14 @@
         var rgba=scaleFrame(cap.frames[timing.idx[i]]);
         var palette=gifenc.quantize(rgba,attempt.colors);
         var index=gifenc.applyPalette(rgba,palette);
+        var clear=palette.length;
+        palette.push([0,0,0]);
+        for(var n=0;n<index.length;n++) if(rgba[n*4+3]<128) index[n]=clear;
         enc.writeFrame(index,dims.w,dims.h,{
           palette:palette,
           delay:timing.delays[i],
+          transparent:true,
+          transparentIndex:clear,
           // repeat:0 on the first frame writes the
           // NETSCAPE2.0 loop extension: endless loop, otherwise
           // the GIF plays once and looks static.

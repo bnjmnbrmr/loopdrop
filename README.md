@@ -23,7 +23,7 @@ Paste an X post link, press and hold the finished GIF, tap Copy, paste it into W
 ## How it works
 
 1. **Paste an X post link** (`x.com/…/status/…`) — or drop in your own GIF/video file.
-2. The page builds a looping GIF (up to 480 px, 15 fps, max. 8 MB, trim up to 8 s with the slider) and shows it in the preview as a real animated image.
+2. The page builds a square, looping GIF (512 px, up to 15 fps, max. 1 MB, trim up to 8 s with the slider) with rounded transparent corners and shows it in the preview as a real animated image.
 3. **Press and hold the GIF → Copy.** Open WhatsApp, tap the message box, tap **Paste** and **Send** — WhatsApp turns the pasted GIF into an animated sticker and keeps every frame.
 4. **If the paste arrives as a photo or GIF instead** (Android, and Chrome/Firefox/Edge on iPhone): tap **Save GIF** (choose **Save Image** in the iPhone share sheet), then in WhatsApp tap the sticker icon → **Create sticker**, pick the saved GIF and send. WhatsApp keeps a picked GIF animated.
 
@@ -34,7 +34,7 @@ Paste an X post link, press and hold the finished GIF, tap Copy, paste it into W
 - **X links** resolved via the public [FxTwitter](https://github.com/FxEmbed/FxEmbed) API (VxTwitter fallback) — GIFs and videos, multiple media per post
 - **Your own files**: drag & drop, file picker or paste — GIF, MP4, WebM, MOV
 - **Fast**: frames are captured during 2× playback via `requestVideoFrameCallback` instead of frame-by-frame seeking, then encoded with [gifenc](https://github.com/mattdesl/gifenc). A typical X GIF is ready in about two seconds
-- **WhatsApp-ready output**: endless loop, up to 480 px, 15 fps, automatic size ladder down to 256 px to stay under 8 MB
+- **WhatsApp-ready output**: endless loop, 512 px square, up to 15 fps, rounded transparent corners, automatic size ladder down to 320 px to stay under 1 MB
 - **Save GIF fallback**: share or download the finished GIF for WhatsApp's Create sticker on Android and computers
 - **Trim slider** for long clips (up to 8 s)
 - **SEO/AEO/GEO ready**: meta description, Open Graph + Twitter cards, JSON-LD (`WebApplication`, `HowTo`, `FAQPage`) matching the visible FAQ
