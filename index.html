@@ -676,7 +676,10 @@
     if(previewUrl) URL.revokeObjectURL(previewUrl);
     previewUrl=URL.createObjectURL(blob);
     bubble.style.setProperty("--ar","1");
-    pi.src=previewUrl;
+    // Data URL instead of blob URL, so Copy gets the GIF file itself
+    var reader=new FileReader();
+    reader.onload=function(){ if(gifBlob===blob) pi.src=reader.result; };
+    reader.readAsDataURL(blob);
     pi.hidden=false;
     pv.hidden=true;
     pv.pause();
