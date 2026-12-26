@@ -55,7 +55,7 @@
       "featureList": [
         "Turns GIFs from X (Twitter) posts into WhatsApp animated stickers",
         "Copy-and-paste flow: press and hold the finished GIF, tap Copy, paste into WhatsApp",
-        "Square, up to 512 px and 15 fps, endless loop",
+        "Square, up to 512 px and 12.5 fps, endless loop",
         "8-second section picker for longer clips",
         "Save GIF fallback for WhatsApp's Create sticker",
         "Runs fully in the browser, no upload, no account"
@@ -814,7 +814,7 @@
   /* ---------- Frame capture (512×512, contain, transparent) ---------- */
 
   function containRect(w,h){
-    var scale=Math.min(SIZE/w,SIZE/h);
+    var scale=Math.min(480/w,480/h);
     var cw=Math.max(2,Math.round(w*scale)), ch=Math.max(2,Math.round(h*scale));
     return {x:Math.floor((SIZE-cw)/2), y:Math.floor((SIZE-ch)/2), w:cw, h:ch};
   }
@@ -1082,8 +1082,8 @@
      1 MB step down gradually, reusing the stored frames. */
 
   var GIF_LADDER=[
-    {max:512, fps:15, colors:128},
-    {max:512, fps:12, colors:96},
+    {max:512, fps:12.5, colors:255},
+    {max:512, fps:10, colors:128},
     {max:512, fps:10, colors:64},
     {max:384, fps:10, colors:64},
     {max:320, fps:8,  colors:48}
@@ -1145,19 +1145,25 @@
     var scaleFrame=makeScaler(cap,dims);
     if(!gifenc) return encodeGifJs(cap,dims,timing,scaleFrame,state,onProgress);
     var enc=gifenc.GIFEncoder();
+    // One global palette for all frames, built from up to 8 of them
+    var total=timing.idx.length, samples=Math.min(8,total);
+    var all=new Uint8ClampedArray(dims.w*dims.h*4*samples);
+    for(var s=0;s<samples;s++)
+      all.set(scaleFrame(cap.frames[timing.idx[Math.floor(s*total/samples)]]),s*dims.w*dims.h*4);
+    var palette=gifenc.quantize(all,Math.min(255,attempt.colors));
+    while(palette.length<255) palette.push([0,0,0]);
+    palette.push([0,0,0]);
+    var clear=255, colors=palette.slice(0,255);
     var i=0;
     function step(){
       var end=Math.min(timing.idx.length,i+6);
       for(;i<end;i++){
         if(state.cancelled) throw codedError("cancelled");
         var rgba=scaleFrame(cap.frames[timing.idx[i]]);
-        var palette=gifenc.quantize(rgba,attempt.colors);
-        var index=gifenc.applyPalette(rgba,palette);
-        var clear=palette.length;
-        palette.push([0,0,0]);
+        var index=gifenc.applyPalette(rgba,colors);
         for(var n=0;n<index.length;n++) if(rgba[n*4+3]<128) index[n]=clear;
         enc.writeFrame(index,dims.w,dims.h,{
-          palette:palette,
+          palette:i===0?palette:undefined,
           delay:timing.delays[i],
           transparent:true,
           transparentIndex:clear,
