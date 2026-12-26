@@ -23,18 +23,19 @@ Paste an X post link, copy the GIF, paste it into WhatsApp. It sends as an **ani
 ## How it works
 
 1. **Paste an X post link** (`x.com/…/status/…`) — or drop in your own GIF/video file.
-2. The page builds a looping GIF (up to 480 px, 15 fps, under 500 KB so WhatsApp pastes it as a sticker, trim up to 8 s with the slider).
+2. The page builds a looping GIF (up to 480 px, 15 fps, max. 8 MB, trim up to 8 s with the slider).
 3. **Long-press the GIF → Copy.**
-4. **Paste it into the WhatsApp message box → Send.** Done, it's a sticker.
+4. **Paste it into WhatsApp → Send.**
+5. **Long-press the sent GIF in WhatsApp → Copy, paste it again → Send.** That second paste is what WhatsApp turns into an animated sticker.
 
-> **Why not send a sticker file directly?** Websites can't hand stickers to WhatsApp: the browser share sheet only passes standard file types (`image/gif`, `image/webp`, …), and WhatsApp treats a shared WebP as a static image. Real sticker sending (`image/webp.wasticker`) is reserved for installed apps. Copying a GIF and pasting it into WhatsApp is the shortest path — WhatsApp itself turns it into an animated sticker. Mechanism inspired by [nolarth/sticker-maker](https://github.com/nolarth/sticker-maker) (MIT).
+> **Why not send a sticker file directly?** Websites can't hand stickers to WhatsApp: the browser share sheet only passes standard file types (`image/gif`, `image/webp`, …), and WhatsApp treats a shared WebP as a static image. Real sticker sending (`image/webp.wasticker`) is reserved for installed apps. Sending a GIF in WhatsApp, then copying it there and pasting it again, is the shortest path — WhatsApp itself turns it into an animated sticker. Mechanism inspired by [nolarth/sticker-maker](https://github.com/nolarth/sticker-maker) (MIT).
 
 ## Features
 
 - **X links** resolved via the public [FxTwitter](https://github.com/FxEmbed/FxEmbed) API (VxTwitter fallback) — GIFs and videos, multiple media per post
 - **Your own files**: drag & drop, file picker or paste — GIF, MP4, WebM, MOV
 - **Fast**: frames are captured during 2× playback via `requestVideoFrameCallback` instead of frame-by-frame seeking, then encoded with [gifenc](https://github.com/mattdesl/gifenc). A typical X GIF is ready in about two seconds
-- **WhatsApp-ready output**: endless loop, up to 480 px, 15 fps, automatic size ladder down to 192 px to stay under 500 KB so WhatsApp pastes it as a sticker, not an image
+- **WhatsApp-ready output**: endless loop, up to 480 px, 15 fps, automatic size ladder down to 256 px to stay under 8 MB
 - **Trim slider** for long clips (up to 8 s)
 - **SEO/AEO/GEO ready**: meta description, Open Graph + Twitter cards, JSON-LD (`WebApplication`, `HowTo`, `FAQPage`) matching the visible FAQ
 

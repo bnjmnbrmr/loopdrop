@@ -55,7 +55,7 @@
       "featureList": [
         "Turns GIFs from X (Twitter) posts into WhatsApp animated stickers",
         "Copy-and-paste flow: long-press the GIF, paste into WhatsApp",
-        "Under 500 KB, endless loop — sized so WhatsApp pastes it as a sticker",
+        "Up to 480 px, 15 fps, endless loop, max 8 MB",
         "8-second section picker for longer clips",
         "Runs fully in the browser, no upload, no account"
       ]
@@ -63,7 +63,7 @@
     {
       "@type": "HowTo",
       "name": "How to turn a GIF from X into a WhatsApp sticker",
-      "description": "Long-press the GIF, copy it, paste it into WhatsApp and send. It arrives as an animated sticker.",
+      "description": "Long-press the GIF, copy it, paste it into WhatsApp and send it. Then long-press the sent GIF in WhatsApp, copy it, paste it again and send — WhatsApp turns it into an animated sticker.",
       "totalTime": "PT1M",
       "step": [
               {
@@ -76,13 +76,13 @@
                       "@type": "HowToStep",
                       "position": 2,
                       "name": "Paste into WhatsApp",
-                      "text": "Paste into WhatsApp"
+                      "text": "Paste into WhatsApp and send it"
               },
               {
                       "@type": "HowToStep",
                       "position": 3,
-                      "name": "Send",
-                      "text": "Send. Done, it's a sticker."
+                      "name": "Copy in WhatsApp, paste again",
+                      "text": "Long-press the sent GIF in WhatsApp \u2192 Copy, paste it again and send. Done, it's a sticker."
               }
       ]
     },
@@ -94,7 +94,7 @@
                       "name": "How do I turn an X GIF into a WhatsApp sticker?",
                       "acceptedAnswer": {
                               "@type": "Answer",
-                              "text": "Paste the X post link above, long-press the finished GIF and tap Copy, then paste it into WhatsApp and send. It arrives as an animated sticker."
+                              "text": "Paste the X post link above, long-press the finished GIF and tap Copy, paste it into WhatsApp and send it. Then long-press that GIF in WhatsApp, tap Copy, paste it again and send — that second paste is what WhatsApp turns into an animated sticker."
                       }
               },
               {
@@ -102,7 +102,7 @@
                       "name": "Why not share a WebP sticker file?",
                       "acceptedAnswer": {
                               "@type": "Answer",
-                              "text": "Websites can't hand stickers to WhatsApp — a shared WebP shows as a static picture. Copying a GIF and pasting it is the route WhatsApp turns into an animated sticker."
+                              "text": "Websites can't hand stickers to WhatsApp — a shared WebP shows as a static picture. Sending a GIF in WhatsApp, then copying it there and pasting it again, is the route WhatsApp turns into an animated sticker."
                       }
               },
               {
@@ -372,8 +372,8 @@
       <div class="howto" id="howto" hidden>
         <ol>
           <li>Long-press the GIF → <b>Copy</b></li>
-          <li>Paste into WhatsApp</li>
-          <li>Send. Done, it's a sticker.</li>
+          <li>Paste into WhatsApp, send it</li>
+          <li>Long-press it there → <b>Copy</b>, paste again, send. Sticker.</li>
         </ol>
       </div>
     </div>
@@ -384,8 +384,8 @@
   <section class="info reveal d4" aria-label="Frequently asked questions">
     <h2>FAQ</h2>
     <div class="faq">
-      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">How do I turn an X GIF into a WhatsApp sticker?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>Paste the X post link above, long-press the finished GIF and tap Copy, then paste it into WhatsApp and send. It arrives as an animated sticker.</p></div></div></div>
-      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Why not share a WebP sticker file?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>Websites can't hand stickers to WhatsApp — a shared WebP shows as a static picture. Copying a GIF and pasting it is the route WhatsApp turns into an animated sticker.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">How do I turn an X GIF into a WhatsApp sticker?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>Paste the X post link above, long-press the finished GIF and tap Copy, paste it into WhatsApp and send it. Then long-press that GIF in WhatsApp, tap Copy, paste it again and send — that second paste is what WhatsApp turns into an animated sticker.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Why not share a WebP sticker file?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>Websites can't hand stickers to WhatsApp — a shared WebP shows as a static picture. Sending a GIF in WhatsApp, then copying it there and pasting it again, is the route WhatsApp turns into an animated sticker.</p></div></div></div>
       <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">iPhone and Android?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>Yes, both. Long-press the GIF to copy it, then paste it into the WhatsApp message box.</p></div></div></div>
       <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Is anything uploaded?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>No files are uploaded — the GIF is made in your browser. For X links, the post ID goes to an API to find the media; if your browser can't load it from X directly, this site fetches the public file for you.</p></div></div></div>
     </div>
@@ -404,7 +404,7 @@
   var progressEl=$("progress"), howtoEl=$("howto");
   var statusEl=$("status");
 
-  var MAX_SEC=8, MAX_GIF_BYTES=490*1000, SIZE=512;
+  var MAX_SEC=8, MAX_GIF_BYTES=8*1024*1024, SIZE=512;
   var gifenc=(window.__gifenc && window.__gifenc.GIFEncoder) ? window.__gifenc : null;
   var hasRvfc = typeof HTMLVideoElement!=="undefined" &&
                 "requestVideoFrameCallback" in HTMLVideoElement.prototype;
@@ -993,18 +993,16 @@
   /* ---------- GIF encoding ----------
      The finished GIF is long-pressed and copied on this page;
      WhatsApp itself turns it into a sticker when pasted.
-     Original framing (cropped to the picture, no padding): that is
-     what pasted as an animated sticker. Only the size budget changed:
-     under 500 KB, or WhatsApp pastes it as a plain image/GIF.
-     Step down size/fps/colors until it fits, reusing stored frames. */
+     480 px, 15 fps, 160 colors; above 8 MB step down gradually,
+     reusing the stored frames, without capturing again.
+     The sticker step happens inside WhatsApp: send the GIF in a chat,
+     long-press the sent GIF, Copy, paste again, send. */
 
   var GIF_LADDER=[
     {max:480, fps:15, colors:160},
-    {max:416, fps:12, colors:112},
-    {max:352, fps:10, colors:72},
-    {max:320, fps:10, colors:56},
-    {max:256, fps:10, colors:48},
-    {max:192, fps:8,  colors:40}
+    {max:400, fps:12, colors:128},
+    {max:320, fps:10, colors:96},
+    {max:256, fps:8,  colors:64}
   ];
 
   function gifDims(cap,attempt){
@@ -1134,7 +1132,7 @@
         while(i<GIF_LADDER.length-1){
           var nd=gifDims(cap,GIF_LADDER[i]);
           var est=blob.size*(nd.w*nd.h/area)*(Math.min(GIF_LADDER[i].fps,cap.fps)/fps);
-          if(est<=MAX_GIF_BYTES*1.35) break;
+          if(est<=MAX_GIF_BYTES*1.15) break;
           i++;
         }
         return attempt();
