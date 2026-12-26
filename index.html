@@ -118,7 +118,7 @@
                       "name": "Is anything uploaded?",
                       "acceptedAnswer": {
                               "@type": "Answer",
-                              "text": "No files are uploaded — the GIF is made in your browser. For X links, only the post ID goes to an API to find the media."
+                              "text": "No files are uploaded — the GIF is made in your browser. For X links, the post ID goes to an API to find the media; if your browser can't load it from X directly, this site fetches the public file for you."
                       }
               }
       ]
@@ -387,7 +387,7 @@
       <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">How do I turn an X GIF into a WhatsApp sticker?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>Paste the X post link above, long-press the finished GIF and tap Copy, then paste it into WhatsApp and send. It arrives as an animated sticker.</p></div></div></div>
       <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Why not share a WebP sticker file?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>Websites can't hand stickers to WhatsApp — a shared WebP shows as a static picture. Copying a GIF and pasting it is the route WhatsApp turns into an animated sticker.</p></div></div></div>
       <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">iPhone and Android?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>Yes, both. Long-press the GIF to copy it, then paste it into the WhatsApp message box.</p></div></div></div>
-      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Is anything uploaded?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>No files are uploaded — the GIF is made in your browser. For X links, only the post ID goes to an API to find the media.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Is anything uploaded?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a"><div><p>No files are uploaded — the GIF is made in your browser. For X links, the post ID goes to an API to find the media; if your browser can't load it from X directly, this site fetches the public file for you.</p></div></div></div>
     </div>
   </section>
 
@@ -621,8 +621,9 @@
     resetCurrent();
     var cur={
       kind:"video", url:source.url, remote:!!source.remote,
+      sourceUrl:source.remote?source.url:null,
       objectUrl:!!source.objectUrl, blob:source.blob||null,
-      width:0, height:0, duration:0, corsRetry:false
+      width:0, height:0, duration:0, corsRetry:false, proxyRetry:false
     };
     current=cur;
     pi.hidden=true; pi.onload=null; pi.onerror=null; pi.removeAttribute("src");
@@ -642,6 +643,18 @@
       // encoding then tries the blob fallback.
       if(cur.remote && pv.getAttribute("crossorigin") && !cur.corsRetry){
         cur.corsRetry=true;
+        pv.removeAttribute("crossorigin");
+        pv.src=cur.url;
+        return;
+      }
+      // Browser cannot reach the media host at all (seen on iOS Safari with
+      // some video.twimg.com GIFs): load the same file through this site's
+      // own /api/media proxy. Only the source URL changes; capture and GIF
+      // encoding stay exactly as they were.
+      if(cur.sourceUrl && !cur.proxyRetry && /^https?:$/.test(location.protocol)){
+        cur.proxyRetry=true;
+        cur.url="/api/media?u="+encodeURIComponent(cur.sourceUrl);
+        cur.remote=false;
         pv.removeAttribute("crossorigin");
         pv.src=cur.url;
         return;
