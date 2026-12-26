@@ -18,15 +18,15 @@
 
 **Live: [sticker.bremlo.uk](https://sticker.bremlo.uk)**
 
-Paste an X post link, copy the GIF, paste it into WhatsApp. It sends as an **animated sticker** and stays in your sticker panel. No app to install, no account, nothing uploaded.
+Paste an X post link, send the GIF to WhatsApp, copy it there and paste it again. It becomes an **animated sticker** and stays in your sticker panel. No app to install, no account, nothing uploaded.
 
 ## How it works
 
 1. **Paste an X post link** (`x.com/…/status/…`) — or drop in your own GIF/video file.
 2. The page builds a looping GIF (up to 480 px, 15 fps, max. 8 MB, trim up to 8 s with the slider).
-3. **Long-press the GIF → Copy.**
-4. **Paste it into WhatsApp → Send.**
-5. **Long-press the sent GIF in WhatsApp → Copy, paste it again → Send.** That second paste is what WhatsApp turns into an animated sticker.
+3. **Tap Send to WhatsApp** (share sheet) and send the GIF into a chat. Long-press Copy in the browser would only hand WhatsApp a still image.
+4. **In WhatsApp, long-press the sent GIF → Copy.**
+5. **Paste it again → Send.** That second paste is what WhatsApp turns into an animated sticker.
 
 > **Why not send a sticker file directly?** Websites can't hand stickers to WhatsApp: the browser share sheet only passes standard file types (`image/gif`, `image/webp`, …), and WhatsApp treats a shared WebP as a static image. Real sticker sending (`image/webp.wasticker`) is reserved for installed apps. Sending a GIF in WhatsApp, then copying it there and pasting it again, is the shortest path — WhatsApp itself turns it into an animated sticker. Mechanism inspired by [nolarth/sticker-maker](https://github.com/nolarth/sticker-maker) (MIT).
 
