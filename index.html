@@ -55,7 +55,7 @@
       "featureList": [
         "Turns GIFs from X (Twitter) posts into WhatsApp animated stickers",
         "Copy-and-paste flow: long-press the GIF, paste into WhatsApp",
-        "Up to 480 px, 15 fps, endless loop, max 8 MB",
+        "512 x 512 px square, under 500 KB, endless loop — WhatsApp sticker spec",
         "8-second section picker for longer clips",
         "Runs fully in the browser, no upload, no account"
       ]
@@ -404,7 +404,7 @@
   var progressEl=$("progress"), howtoEl=$("howto");
   var statusEl=$("status");
 
-  var MAX_SEC=8, MAX_GIF_BYTES=8*1024*1024, SIZE=512;
+  var MAX_SEC=8, MAX_GIF_BYTES=490*1000, SIZE=512;
   var gifenc=(window.__gifenc && window.__gifenc.GIFEncoder) ? window.__gifenc : null;
   var hasRvfc = typeof HTMLVideoElement!=="undefined" &&
                 "requestVideoFrameCallback" in HTMLVideoElement.prototype;
@@ -993,23 +993,22 @@
   /* ---------- GIF encoding ----------
      The finished GIF is long-pressed and copied on this page;
      WhatsApp itself turns it into a sticker when pasted.
-     480 px, 15 fps, 160 colors; above 8 MB step down gradually,
-     reusing the stored frames, without capturing again. */
+     Square (transparent padding, never cropped) and under 500 KB,
+     or WhatsApp pastes it as a plain image instead of a sticker.
+     Step down size/fps/colors until it fits, reusing stored frames. */
 
   var GIF_LADDER=[
-    {max:480, fps:15, colors:160},
-    {max:400, fps:12, colors:128},
-    {max:320, fps:10, colors:96},
-    {max:256, fps:8,  colors:64}
+    {max:512, fps:12, colors:96},
+    {max:448, fps:12, colors:80},
+    {max:384, fps:10, colors:56},
+    {max:320, fps:10, colors:48},
+    {max:256, fps:8,  colors:32},
+    {max:192, fps:8,  colors:24}
   ];
 
   function gifDims(cap,attempt){
-    var rect=cap.rect;
-    var scale=Math.min(1,attempt.max/Math.max(rect.w,rect.h));
-    return {
-      w:Math.max(2,Math.round(rect.w*scale/2)*2),
-      h:Math.max(2,Math.round(rect.h*scale/2)*2)
-    };
+    var side=Math.max(2,Math.round(Math.min(attempt.max,SIZE)/2)*2);
+    return {w:side,h:side};
   }
 
   // Frame selection + delays for one ladder step. Delays are
@@ -1038,7 +1037,8 @@
     return function(frame){
       sctx.putImageData(new ImageData(frame,SIZE,SIZE),0,0);
       dctx.clearRect(0,0,dims.w,dims.h);
-      dctx.drawImage(src,rect.x,rect.y,rect.w,rect.h,0,0,dims.w,dims.h);
+      // Whole letterboxed frame: square output, transparent padding.
+      dctx.drawImage(src,0,0,SIZE,SIZE,0,0,dims.w,dims.h);
       return dctx.getImageData(0,0,dims.w,dims.h).data;
     };
   }
@@ -1047,6 +1047,7 @@
     var dims=gifDims(cap,attempt);
     var timing=gifTiming(cap,attempt);
     var scaleFrame=makeScaler(cap,dims);
+    var alpha=cap.rect.w<SIZE || cap.rect.h<SIZE;
     if(!gifenc) return encodeGifJs(cap,dims,timing,scaleFrame,state,onProgress);
     var enc=gifenc.GIFEncoder();
     var i=0;
@@ -1055,11 +1056,22 @@
       for(;i<end;i++){
         if(state.cancelled) throw codedError("cancelled");
         var rgba=scaleFrame(cap.frames[timing.idx[i]]);
-        var palette=gifenc.quantize(rgba,attempt.colors);
-        var index=gifenc.applyPalette(rgba,palette);
+        var palette,index,transparentIndex=-1;
+        if(alpha){
+          palette=gifenc.quantize(rgba,attempt.colors,
+            {format:"rgba4444",oneBitAlpha:true});
+          index=gifenc.applyPalette(rgba,palette,"rgba4444");
+          for(var k=0;k<palette.length;k++)
+            if(palette[k][3]===0){ transparentIndex=k; break; }
+        }else{
+          palette=gifenc.quantize(rgba,attempt.colors);
+          index=gifenc.applyPalette(rgba,palette);
+        }
         enc.writeFrame(index,dims.w,dims.h,{
           palette:palette,
           delay:timing.delays[i],
+          transparent:transparentIndex>=0,
+          transparentIndex:Math.max(0,transparentIndex),
           // repeat:0 on the first frame writes the
           // NETSCAPE2.0 loop extension: endless loop, otherwise
           // the GIF plays once and looks static.
@@ -1130,7 +1142,7 @@
         while(i<GIF_LADDER.length-1){
           var nd=gifDims(cap,GIF_LADDER[i]);
           var est=blob.size*(nd.w*nd.h/area)*(Math.min(GIF_LADDER[i].fps,cap.fps)/fps);
-          if(est<=MAX_GIF_BYTES*1.15) break;
+          if(est<=MAX_GIF_BYTES*1.35) break;
           i++;
         }
         return attempt();
