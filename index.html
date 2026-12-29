@@ -4,34 +4,34 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<title>X GIF to WhatsApp Sticker Converter — Free, No App</title>
+<title>Loopdrop — GIF Downloader & WhatsApp Sticker Maker</title>
   <link rel="canonical" href="https://sticker.bremlo.uk/" />
-<meta name="description" content="Turn a GIF from X (Twitter) into a WhatsApp animated sticker: paste the post link, press and hold the finished GIF, tap Copy and paste it into WhatsApp. Free, no app needed." />
+<meta name="description" content="Download GIFs from X or make animated WhatsApp stickers from posts and videos. Free, right in your browser." />
 <meta name="robots" content="index, follow" />
-<meta name="author" content="GIF to WhatsApp" />
-<meta name="application-name" content="GIF to WhatsApp" />
-<meta name="apple-mobile-web-app-title" content="GIF to WhatsApp" />
+<meta name="author" content="Loopdrop" />
+<meta name="application-name" content="Loopdrop" />
+<meta name="apple-mobile-web-app-title" content="Loopdrop" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f0eb" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12140f" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-<link rel="mask-icon" href="favicon.svg" color="#128c7e" />
-<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="mask-icon" href="/favicon.svg" color="#128c7e" />
+<link rel="manifest" href="/manifest.webmanifest" />
 <meta property="og:url" content="https://sticker.bremlo.uk/" />
   <meta property="og:type" content="website" />
-<meta property="og:site_name" content="GIF to WhatsApp" />
-<meta property="og:title" content="X GIF to WhatsApp Sticker Converter — Free, No App" />
-<meta property="og:description" content="Turn a GIF from X (Twitter) into a WhatsApp animated sticker: paste the post link, press and hold the finished GIF, tap Copy and paste it into WhatsApp. Free, no app needed." />
+<meta property="og:site_name" content="Loopdrop" />
+<meta property="og:title" content="Loopdrop — GIF Downloader & WhatsApp Sticker Maker" />
+<meta property="og:description" content="Download GIFs from X or make animated WhatsApp stickers from posts and videos. Free, right in your browser." />
 <meta property="og:image" content="https://sticker.bremlo.uk/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="GIF to WhatsApp logo: a green chat bubble with a loop arrow, next to the words X GIF to WhatsApp Sticker" />
+<meta property="og:image:alt" content="Loopdrop — GIFs and WhatsApp stickers" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="X GIF to WhatsApp Sticker Converter — Free, No App" />
-<meta name="twitter:description" content="Turn a GIF from X (Twitter) into a WhatsApp animated sticker: paste the post link, press and hold the finished GIF, tap Copy and paste it into WhatsApp. Free, no app needed." />
+<meta name="twitter:title" content="Loopdrop — GIF Downloader & WhatsApp Sticker Maker" />
+<meta name="twitter:description" content="Download GIFs from X or make animated WhatsApp stickers from posts and videos. Free, right in your browser." />
 <meta name="twitter:image" content="https://sticker.bremlo.uk/og-image.png" />
-<meta name="twitter:image:alt" content="GIF to WhatsApp logo: a green chat bubble with a loop arrow, next to the words X GIF to WhatsApp Sticker" />
+<meta name="twitter:image:alt" content="Loopdrop — GIFs and WhatsApp stickers" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js" />
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.js" />
@@ -41,9 +41,9 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "GIF to WhatsApp",
+      "name": "Loopdrop",
       "alternateName": "X GIF to WhatsApp Sticker Converter",
-      "description": "Turn a GIF from X (Twitter) into a WhatsApp animated sticker: paste the post link, press and hold the finished GIF, tap Copy and paste it into WhatsApp. Free, no app needed.",
+      "description": "Download GIFs from X or make animated WhatsApp stickers from posts and videos. Free, right in your browser.",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any (web browser)",
       "browserRequirements": "Requires JavaScript",
@@ -177,6 +177,13 @@
   h1{font-size:clamp(27px,6vw,33px);line-height:1.12;letter-spacing:-.025em;margin:0 0 5px;font-weight:760;text-wrap:balance}
   .sub{color:var(--muted);margin:0;font-size:15.5px}
 
+  .modes{display:flex;gap:4px;padding:4px;margin-bottom:14px;background:var(--line);border-radius:16px}
+  .modes button{flex:1;min-height:44px;background:transparent;color:var(--muted);border:0;border-radius:12px;font-size:14px;font-weight:650}
+  .modes button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+  .download .chat{background:var(--field);padding:16px}
+  .download .bubble{margin:auto;padding:0;background:transparent;box-shadow:none}
+  .download .meta,.download .howto ol,.download .howto-note{display:none}
+  .download .howto .save{background:var(--green);color:white;border:0;width:100%;min-height:52px}
   form{display:flex;gap:9px}
   input[type="url"],input[type="text"]{
     flex:1;min-width:0;min-height:56px;padding:0 17px;font-size:16px;color:var(--ink);
@@ -240,6 +247,10 @@
   @keyframes mediaIn{from{opacity:0}to{opacity:1}}
   /* Long-press must open the iOS/Android Copy menu on the finished GIF */
   .bubble img{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto;-webkit-user-drag:auto;background:transparent}
+  .bubble:not(.copyable),.bubble:not(.copyable) *, .thumb img{
+    -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;
+  }
+  .bubble:not(.copyable) img,.bubble video,.thumb img{pointer-events:none}
   .meta{
     position:absolute;right:11px;bottom:10px;
     display:flex;align-items:center;gap:4px;
@@ -343,10 +354,15 @@
   <header class="brand">
     <svg class="logo" width="54" height="54" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M13 62V44l18 6z" fill="#25d366"/><rect x="6" y="4" width="52" height="46" rx="14" fill="#25d366"/><g class="logo-loop"><path d="M42.6 24.2A11 11 0 1 1 34.8 16.4" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><path d="M29.6 12.4l9.8 1.4-4.6 8.6z" fill="#fff"/></g></svg>
     <div class="reveal d1">
-      <h1>X GIF to WhatsApp Sticker</h1>
-      <p class="sub">Paste link. Copy GIF. Paste into WhatsApp.</p>
+      <h1>Loopdrop</h1>
+      <p class="sub">Turn X posts and videos into GIFs or stickers.</p>
     </div>
   </header>
+
+  <div class="modes reveal d2" role="group" aria-label="Output">
+    <button id="stickerMode" type="button" aria-pressed="true">WhatsApp sticker</button>
+    <button id="gifMode" type="button" aria-pressed="false">GIF download</button>
+  </div>
 
   <form id="form" class="reveal d2">
     <input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
@@ -486,6 +502,7 @@
     if(direct && !/status\//.test(text)){ loadFromDirectUrl(direct[0],direct[1]); return; }
     var id=parseStatusId(text);
     if(!id){ setStatus("That doesn't look like an X post link.",true); return; }
+    resetCurrent(); result.hidden=true; pv.pause();
     setStatus("Loading …"); loadBtn.disabled=true; picker.hidden=true; picker.innerHTML="";
     fetchJson("https://api.fxtwitter.com/status/"+id)
       .then(function(d){ var m=mediaFromFx(d); if(!m.length) throw new Error("empty"); return m; })
@@ -507,6 +524,7 @@
 
   function loadFromDirectUrl(url,ext){
     if(/gif/i.test(ext)){
+      resetCurrent(); result.hidden=true; pv.pause();
       setStatus("Loading …"); loadBtn.disabled=true;
       fetch(url).then(function(r){ if(!r.ok) throw new Error(); return r.blob(); })
         .then(function(blob){ loadBtn.disabled=false; loadGifBlob(blob); })
@@ -553,11 +571,13 @@
   }
 
   function abortEncoding(){
+    if(encoding) encoding.cancelled=true;
     if(encoding && encoding.abort) encoding.abort();
     encoding=null;
   }
 
   function clearOutputs(){
+    bubble.classList.remove("copyable");
     gifBlob=null;
     gifState="idle";
     previewUrl=null;
@@ -615,6 +635,43 @@
     howtoNote.hidden=false;
   }
   setupHowto();
+  var stickerLabel=saveBtn.textContent, downloadOnly=false;
+  function setMode(download){
+    downloadOnly=download;
+    document.body.classList.toggle("download",download);
+    document.querySelector(".sub").textContent=download
+      ? "Download a GIF from an X post or video."
+      : "Make a WhatsApp sticker from an X post or video.";
+    $("stickerMode").setAttribute("aria-pressed",String(!download));
+    $("gifMode").setAttribute("aria-pressed",String(download));
+    saveBtn.textContent=download ? "Download GIF" : stickerLabel;
+    pi.setAttribute("aria-label",download ? "GIF preview" : "Sticker preview");
+    if(current && current.width){
+      clearTimeout(trimTimer);
+      trimTimer=null;
+      prepare();
+    }
+  }
+  var gifRoute=location.pathname==="/gif" || location.pathname==="/gif/";
+  var preferredGif=false;
+  try{ preferredGif=localStorage.getItem("loopdrop.output")==="gif"; }catch(e){}
+  setMode(gifRoute || preferredGif);
+  ["stickerMode","gifMode"].forEach(function(id){
+    $(id).addEventListener("click",function(){
+      if(downloadOnly===(id==="gifMode")) return;
+      setMode(id==="gifMode");
+      if(gifRoute && !downloadOnly){
+        history.replaceState(null,"","/");
+        gifRoute=false;
+      }
+      try{ localStorage.setItem("loopdrop.output",downloadOnly ? "gif" : "sticker"); }catch(e){}
+    });
+  });
+  ["contextmenu","dragstart"].forEach(function(type){
+    bubble.addEventListener(type,function(e){
+      if(gifState!=="ready" || downloadOnly || e.target!==pi) e.preventDefault();
+    });
+  });
 
   // Save GIF: on iPhone/iPad the share sheet (Save Image) puts the animated
   // GIF into Photos; on Android and computers it is a normal download.
@@ -623,12 +680,13 @@
     if(!gifBlob) return;
     var url=URL.createObjectURL(gifBlob);
     var a=document.createElement("a");
-    a.href=url; a.download="sticker.gif";
+    a.href=url; a.download=downloadOnly ? "loopdrop.gif" : "sticker.gif";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); },4000);
   }
   saveBtn.addEventListener("click",function(){
-    if(!gifBlob) return;
+    if(!gifBlob || gifState!=="ready") return;
+    if(downloadOnly){ downloadGif(); return; }
     var file=null;
     try{ file=new File([gifBlob],"sticker.gif",{type:"image/gif"}); }catch(e){}
     var p=platform();
@@ -681,7 +739,7 @@
     var controlled=await Promise.race([workerReady,
       new Promise(function(resolve){ setTimeout(function(){ resolve(false); },800); })]);
     if(gifBlob!==blob) return;
-    if(controlled){
+    if(controlled && !downloadOnly){
       var bytes=crypto.getRandomValues(new Uint8Array(16));
       var key=Array.from(bytes,function(n){return n.toString(16).padStart(2,"0");}).join("");
       previewUrl=location.origin+"/local-sticker/"+key+".gif";
@@ -689,11 +747,12 @@
     function ready(){
       if(gifBlob!==blob) return;
       pi.onload=pi.onerror=null;
-      bubble.style.setProperty("--ar","1");
+      bubble.style.setProperty("--ar",String(pi.naturalWidth/pi.naturalHeight));
       pi.hidden=false;
       pv.hidden=true;
       pv.pause();
       gifState="ready";
+      bubble.classList.toggle("copyable",!downloadOnly);
       updateUI();
     }
     function fallback(){
@@ -1128,6 +1187,10 @@
   ];
 
   function gifDims(cap,attempt){
+    if(downloadOnly){
+      var scale=attempt.max/Math.max(cap.rect.w,cap.rect.h);
+      return {w:Math.max(1,Math.round(cap.rect.w*scale)),h:Math.max(1,Math.round(cap.rect.h*scale))};
+    }
     return {w:attempt.max, h:attempt.max};
   }
 
@@ -1163,7 +1226,7 @@
   }
 
   function makeScaler(cap,dims){
-    var k=dims.w/SIZE;
+    var k=dims.w/SIZE, plain=downloadOnly;
     var rect=cap.rect;
     var src=document.createElement("canvas"); src.width=SIZE; src.height=SIZE;
     var sctx=src.getContext("2d");
@@ -1174,6 +1237,10 @@
     return function(frame){
       sctx.putImageData(new ImageData(frame,SIZE,SIZE),0,0);
       dctx.clearRect(0,0,dims.w,dims.h);
+      if(plain){
+        dctx.drawImage(src,rect.x,rect.y,rect.w,rect.h,0,0,dims.w,dims.h);
+        return dctx.getImageData(0,0,dims.w,dims.h).data;
+      }
       dctx.save();
       roundedPath(dctx,rect.x*k,rect.y*k,rect.w*k,rect.h*k,Math.min(rect.w,rect.h)*k*0.09);
       dctx.clip();
@@ -1302,6 +1369,7 @@
     if(!current) return;
     abortEncoding();
     var gen=++generation;
+    setStatus("");
     clearOutputs();
     gifState="encoding";
     showSourcePreview();
@@ -1390,6 +1458,27 @@
     }).then(function(){
       if(encoding===state) encoding=null;
     });
+  }
+
+  // Deep links accept only post IDs or X/Twitter URLs. Never auto-fetch an arbitrary URL.
+  if(gifRoute){
+    var params=new URLSearchParams(location.search);
+    var post=params.get("post") || params.get("id") || params.get("url");
+    if(post){
+      var postId=/^[0-9]{5,20}$/.test(post) ? post : null;
+      if(!postId){
+        try{
+          var parsed=new URL(post);
+          var match=parsed.pathname.match(/^\/(?:[a-z0-9_]+|i\/web)\/status(?:es)?\/(\d{5,20})(?:\/|$)/i);
+          if(parsed.protocol==="https:" && /^(?:(?:www|mobile)\.)?(?:x|twitter)\.com$/i.test(parsed.hostname) && match)
+            postId=match[1];
+        }catch(e){}
+      }
+      if(postId){
+        linkInput.value="https://x.com/i/status/"+postId;
+        loadFromLink(linkInput.value);
+      }else setStatus("Paste a valid X post link to get started.",true);
+    }
   }
 
 })();

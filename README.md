@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="favicon.svg" width="84" height="84" alt="X GIF to WhatsApp Sticker logo" />
+<img src="favicon.svg" width="84" height="84" alt="Loopdrop logo" />
 
-# X GIF to WhatsApp Sticker
+# Loopdrop
 
-**Turn any GIF from X (Twitter) into a WhatsApp animated sticker — free, no app, right in your browser.**
+**Download GIFs or make WhatsApp stickers from X posts and videos in your browser.**
 
 [![Live demo](https://img.shields.io/badge/live-sticker.bremlo.uk-25D366?style=for-the-badge)](https://sticker.bremlo.uk)
 [![License: MIT](https://img.shields.io/badge/license-MIT-25D366?style=for-the-badge)](LICENSE)
@@ -20,7 +20,17 @@
 
 Paste an X post link, press and hold the finished GIF, tap Copy, paste it into WhatsApp. Check that the sticker moves before sending. No app to install, no account, nothing uploaded.
 
-## How it works
+## Output modes
+
+Choose **GIF download** for a direct download in the source aspect ratio without sticker margins or rounded corners. Choose **WhatsApp sticker** for a square preview. Long-press Copy becomes available when the finished sticker loads. Loopdrop remembers the selected mode in local storage when available.
+
+### Direct links
+
+- [Open GIF download mode](https://sticker.bremlo.uk/gif)
+- Use `https://sticker.bremlo.uk/gif?post=POST_ID` with the digits after `/status/` to start conversion. The visitor taps **Download GIF** when ready.
+- Alternatively, pass a URL-encoded HTTPS X or Twitter post link as `?url=`. Opening a direct link leaves the saved preference unchanged.
+
+## Making a sticker
 
 1. **Paste an X post link** (`x.com/…/status/…`) — or drop in your own GIF/video file.
 2. The page builds a square, looping GIF (512 px, up to 30 fps, 1 MB target, trim up to 8 s with the slider) with a 16 px transparent margin, rounded transparent corners and one shared 255-color palette, and shows it in the preview as a real animated image.
@@ -48,8 +58,8 @@ Everything runs locally in your browser. The only network requests are loading t
 No build step — it's a single static page.
 
 ```bash
-git clone https://github.com/bnjmnbrmr/x-gif-to-whatsapp-sticker.git
-cd x-gif-to-whatsapp-sticker
+git clone https://github.com/bnjmnbrmr/loopdrop.git
+cd loopdrop
 npx serve .        # or any static file server
 ```
 
@@ -68,7 +78,7 @@ Any static host works (GitHub Pages, Cloudflare Pages, Netlify…). After deploy
 
 ## Contributing
 
-Issues and pull requests are welcome. Keep it dependency-light, keep the tool itself minimal, and don't break the long-press-to-copy flow on iOS: the preview must stay a real animated GIF in an `<img>` (no `touch-callout: none`, no overlays intercepting touches on the GIF, no MP4 or WebP replacing the preview).
+Issues and pull requests are welcome. Keep it dependency-light, keep the tool itself minimal, and don't break the long-press-to-copy flow on iOS: the preview must stay a real animated GIF in an `<img>` (no `touch-callout: none` on ready stickers, no overlays intercepting touches on the finished sticker, no MP4 or WebP replacing the preview).
 
 ## License
 
