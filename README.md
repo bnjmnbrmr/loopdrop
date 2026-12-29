@@ -43,7 +43,7 @@ Loopdrop follows up to four quoted posts to find the GIF. If multiple clips are 
 ## Making a sticker
 
 1. **Paste an X post link** (`x.com/…/status/…`) — or drop in your own GIF/video file.
-2. The page builds a square, looping GIF (512 px, up to 30 fps, 1 MB target, trim up to 8 s with the slider) with a 16 px transparent margin, rounded transparent corners and one shared 255-color palette, and shows it in the preview as a real animated image.
+2. The page builds a square, looping GIF (512 px, up to 50 fps, 1 MB target, trim up to 8 s with the slider) with a 16 px transparent margin, rounded transparent corners and one shared 255-color palette, and shows it in the preview as a real animated image.
 3. **Press and hold the finished GIF → Copy.** Paste it into a WhatsApp chat and check the animation before sending.
 4. **If the sticker is still**, try **Share GIF → Copy** on iPhone if available, or save the file and try **Stickers → Create** in WhatsApp. Animation support depends on the receiving app and clipboard.
 
@@ -53,8 +53,8 @@ On HTTPS and localhost the preview uses a temporary same-origin GIF URL. A servi
 
 - **X links** resolved via the public [FxTwitter](https://github.com/FxEmbed/FxEmbed) API (VxTwitter fallback) — GIFs and videos, multiple media per post
 - **Your own files**: drag & drop, file picker or paste — GIF, MP4, WebM, MOV
-- **Smooth playback**: video capture runs at normal speed using `requestVideoFrameCallback`. Short clips target 30 fps. Longer clips use 20–30 fps to limit memory use on phones. [gifenc](https://github.com/mattdesl/gifenc) preserves the timing of held frames.
-- **WhatsApp-ready output**: endless loop, 512 px square, up to 30 fps, 16 px transparent margin, rounded transparent corners, automatic size ladder down to 320 px targeting 1 MB
+- **Smooth playback** uses source timestamps up to 50 fps. Longer clips may use smaller frames to limit memory use. Size retries keep the frame timing unchanged.
+- **WhatsApp-ready output**: endless loop, 512 px square, up to 50 fps, 16 px transparent margin, rounded transparent corners, automatic size ladder down to 320 px targeting 1 MB
 - **Save GIF fallback**: share or download the finished GIF for WhatsApp's Create sticker on Android and computers
 - **Trim slider** for long clips (up to 8 s)
 - **SEO/AEO/GEO ready**: meta description, Open Graph + Twitter cards, JSON-LD (`WebApplication`, `HowTo`, `FAQPage`) matching the visible FAQ
