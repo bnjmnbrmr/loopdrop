@@ -18,16 +18,16 @@
 
 **Live: [sticker.bremlo.uk](https://sticker.bremlo.uk)**
 
-Paste an X post link, press and hold the finished GIF, tap Copy, paste it into WhatsApp. It becomes an **animated sticker** and stays in your sticker panel. No app to install, no account, nothing uploaded.
+Paste an X post link, press and hold the finished GIF, tap Copy, paste it into WhatsApp. Check that the sticker moves before sending. No app to install, no account, nothing uploaded.
 
 ## How it works
 
 1. **Paste an X post link** (`x.com/…/status/…`) — or drop in your own GIF/video file.
 2. The page builds a square, looping GIF (512 px, up to 12.5 fps, max. 1 MB, trim up to 8 s with the slider) with a 16 px transparent margin, rounded transparent corners and one shared 255-color palette, and shows it in the preview as a real animated image.
-3. **Press and hold the GIF → Copy.** Open WhatsApp, tap the message box, tap **Paste** and **Send** — WhatsApp turns the pasted GIF into an animated sticker and keeps every frame.
-4. **If the paste arrives as a photo or GIF instead** (Android, and Chrome/Firefox/Edge on iPhone): tap **Save GIF** (choose **Save Image** in the iPhone share sheet), then in WhatsApp tap the sticker icon → **Create sticker**, pick the saved GIF and send. WhatsApp keeps a picked GIF animated.
+3. **Press and hold the finished GIF → Copy.** Paste it into a WhatsApp chat and check the animation before sending.
+4. **If the sticker is still**, try **Share GIF → Copy** on iPhone if available, or save the file and try **Stickers → Create** in WhatsApp. Animation support depends on the receiving app and clipboard.
 
-> **Why this route?** Websites cannot put an animated GIF on the clipboard themselves: Safari's Clipboard API only writes still PNG images, and Chromium only allows PNG too. The system press-and-hold **Copy** on a real animated GIF `<img>` is what keeps every frame, and WhatsApp converts a pasted GIF into an animated sticker. On Android, browsers hand pasted or shared files to WhatsApp as photos, so the GIF is saved and picked with WhatsApp's own Create sticker (a WebP picked from Photos turns into a still). Sticker files (`image/webp.wasticker`) only work through installed apps, not web pages. Routes and clipboard limits checked against [vrajpatell/loopcut](https://github.com/vrajpatell/loopcut/blob/main/lib/send.ts), [WhatsApp/stickers#1078](https://github.com/WhatsApp/stickers/issues/1078) and [nolarth/sticker-maker](https://github.com/nolarth/sticker-maker) (MIT).
+On HTTPS and localhost the preview uses a temporary same-origin GIF URL. A service worker retrieves the file from the open tab without uploading or storing it. The URL only works in that tab while the result is active. Browsers without service workers use a data URL.
 
 ## Features
 
@@ -56,6 +56,7 @@ npx serve .        # or any static file server
 | File | Purpose |
 | --- | --- |
 | `index.html` | The whole app: UI, X link resolving, frame capture, GIF encoding, FAQ + structured data |
+| `sticker-worker.js` | Serves the current GIF to the native image menu from tab memory |
 | `favicon.svg` | Logo / favicon (chat bubble with loop arrow) |
 | `apple-touch-icon.png` | 180×180 touch icon |
 | `og-image.png` | 1200×630 Open Graph / Twitter card image |
