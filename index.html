@@ -652,7 +652,9 @@
       prepare();
     }
   }
-  var gifRoute=location.pathname==="/gif" || location.pathname==="/gif/";
+  var params=new URLSearchParams(location.search);
+  var gifRoute=location.pathname==="/gif" || location.pathname==="/gif/" ||
+    (location.pathname==="/" && params.has("post"));
   var preferredGif=false;
   try{ preferredGif=localStorage.getItem("loopdrop.output")==="gif"; }catch(e){}
   setMode(gifRoute || preferredGif);
@@ -1462,7 +1464,6 @@
 
   // Deep links accept only post IDs or X/Twitter URLs. Never auto-fetch an arbitrary URL.
   if(gifRoute){
-    var params=new URLSearchParams(location.search);
     var post=params.get("post") || params.get("id") || params.get("url");
     if(post){
       var postId=/^[0-9]{5,20}$/.test(post) ? post : null;
