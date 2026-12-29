@@ -24,6 +24,12 @@ Paste an X post link, press and hold the finished GIF, tap Copy, paste it into W
 
 Choose **GIF download** for a direct download in the source aspect ratio without sticker margins or rounded corners. Choose **WhatsApp sticker** for a square preview. Long-press Copy becomes available when the finished sticker loads. Loopdrop remembers the selected mode in local storage when available.
 
+### Discord
+
+Copy the **media link** from Discord and paste it into Loopdrop. Message links cannot access private chats. GIF downloads keep the original file. MP4, MOV and WebM attachments use the video converter. If the link expires, copy it again in Discord.
+
+For a download link, use `/gif#url=` followed by the URL-encoded CDN link. Treat this link as private. Anyone with the signed URL may access the file until it expires.
+
 ### Quote posts
 
 Loopdrop follows up to four quoted posts to find the GIF. If multiple clips are available, GIFs appear first. Selecting a clip updates the X link and, in download mode at `/gif`, the shareable post ID. Private or deleted posts may be unavailable.
@@ -55,7 +61,7 @@ On HTTPS and localhost the preview uses a temporary same-origin GIF URL. A servi
 
 ## Privacy
 
-Everything runs locally in your browser. The only network requests are loading the X post media you linked (via FxTwitter/VxTwitter and `video.twimg.com`) and the gifenc encoder from a CDN. Your files never leave your device.
+Conversion runs in your browser. Local files stay on your device. Loopdrop loads encoders from a CDN and looks up X posts via FxTwitter or VxTwitter. If a browser cannot fetch remote media directly, the site can fetch it for you. The Discord fallback receives the signed URL via POST and disables caching.
 
 ## Development
 
