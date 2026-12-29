@@ -55,7 +55,7 @@
       "featureList": [
         "Turns GIFs from X (Twitter) posts into WhatsApp animated stickers",
         "Copy-and-paste flow: press and hold the finished GIF, tap Copy, paste into WhatsApp",
-        "Square, up to 512 px and 12.5 fps, endless loop",
+        "Square, up to 512 px and 30 fps, endless loop",
         "8-second section picker for longer clips",
         "Save GIF fallback for WhatsApp's Create sticker",
         "Runs fully in the browser, no upload, no account"
@@ -912,8 +912,11 @@
     if(video.parentNode) video.parentNode.removeChild(video);
   }
 
-  // Normal path: grab frames during playback (2x speed,
-  // requestVideoFrameCallback), no seeking per frame.
+  // Keep playback at normal speed so a phone can present each source frame.
+  // Limit retained 512px RGBA buffers to about 160 MiB for longer clips.
+  function captureRate(seconds){
+    return Math.min(30,Math.floor(160/Math.min(seconds || MAX_SEC,MAX_SEC)));
+  }
   function capturePlayback(opts,state,onProgress){
     return new Promise(function(resolve,reject){
       var start=opts.start, fps=opts.fps;
@@ -974,9 +977,8 @@
         timer=setTimeout(function(){
           if(frames.length>=2) finish();
           else settle(reject,codedError("capture"));
-        },dur*500+10000);
-        video.playbackRate=2;
-        video.onplaying=function(){ if(video.playbackRate!==2) video.playbackRate=2; };
+        },dur*1000+10000);
+        video.playbackRate=1;
         video.requestVideoFrameCallback(onFrame);
         var p=video.play();
         if(p && p.catch) p.catch(function(){ settle(reject,codedError("capture")); });
@@ -1064,7 +1066,7 @@
     });
   }
 
-  // Source is a real GIF: sample frames via ImageDecoder at 15 fps
+  // Source is a real GIF: sample frames via ImageDecoder, sharing held frames.
   function captureGifSource(state,onProgress){
     if(typeof ImageDecoder==="undefined") return Promise.reject(codedError("decoder"));
     var blob=current.blob;
@@ -1075,7 +1077,7 @@
       catch(e){ throw codedError("decoder"); }
       state.abort=function(){ state.cancelled=true; };
       var contain=makeContainCanvas();
-      var frames=[], rect=null, t=0, nextSample=0;
+      var frames=[], rect=null, t=0, nextSample=0, fps=count>160 ? 20 : 30;
       return decoder.tracks.ready.then(function(){
         var track=decoder.tracks.selectedTrack;
         var count=track?track.frameCount:0;
@@ -1083,15 +1085,17 @@
         var i=0;
         function next(){
           if(state.cancelled) throw codedError("cancelled");
-          if(i>=count || t>=MAX_SEC || frames.length>=MAX_SEC*15) return null;
+          if(i>=count || t>=MAX_SEC || frames.length>=MAX_SEC*fps) return null;
           return decoder.decode({frameIndex:i}).then(function(res){
             var image=res.image;
             var dur=image.duration ? image.duration/1e6 : 0.1;
             if(!rect) rect=containRect(image.displayWidth||image.codedWidth,
                                         image.displayHeight||image.codedHeight);
-            while(nextSample<t+dur-0.001 && frames.length<MAX_SEC*15){
-              frames.push(contain.draw(image,rect));
-              nextSample+=1/15;
+            var frame;
+            while(nextSample<t+dur-0.001 && frames.length<MAX_SEC*fps){
+              if(!frame) frame=contain.draw(image,rect);
+              frames.push(frame);
+              nextSample+=1/fps;
             }
             image.close();
             t+=dur; i++;
@@ -1104,7 +1108,7 @@
         try{ decoder.close(); }catch(e){}
         if(frames.length===1) frames.push(frames[0]);
         if(frames.length<2) throw codedError("capture");
-        return {frames:frames,width:SIZE,height:SIZE,rect:rect,fps:15,delay:67};
+        return {frames:frames,width:SIZE,height:SIZE,rect:rect,fps:fps,delay:1000/fps};
       },function(e){
         try{ decoder.close(); }catch(err){}
         throw e;
@@ -1113,32 +1117,37 @@
   }
 
   /* ---------- GIF encoding ----------
-     Square 512 px, up to 15 fps, rounded transparent corners; above
-     1 MB step down gradually, reusing the stored frames. */
+     Reduce palette and resolution before sacrificing smooth playback. */
 
   var GIF_LADDER=[
-    {max:512, fps:12.5, colors:255},
-    {max:512, fps:10, colors:128},
-    {max:512, fps:10, colors:64},
-    {max:384, fps:10, colors:64},
-    {max:320, fps:8,  colors:48}
+    {max:512, fps:30, colors:255},
+    {max:512, fps:30, colors:128},
+    {max:448, fps:30, colors:96},
+    {max:384, fps:25, colors:80},
+    {max:320, fps:20, colors:64}
   ];
 
   function gifDims(cap,attempt){
     return {w:attempt.max, h:attempt.max};
   }
 
-  // Frame selection + delays for one ladder step. Delays are
-  // rounded cumulatively to hundredths (GIF only allows 10 ms steps)
-  // so total duration is exact: 15 fps = 70/60/70... ms, not a fixed 70.
+  // Round cumulative times to GIF centiseconds. Keep the same duration
+  // across size retries and combine repeated samples of a held source frame.
   function gifTiming(cap,attempt){
     var fps=Math.min(attempt.fps,cap.fps);
-    var count=Math.max(2,Math.round(cap.frames.length*fps/cap.fps));
-    var idx=[], delays=[], i;
-    for(i=0;i<count;i++){
-      idx.push(Math.min(cap.frames.length-1,Math.round(i*cap.fps/fps)));
-      delays.push(Math.max(20,
-        (Math.round((i+1)*100/fps)-Math.round(i*100/fps))*10));
+    var duration=cap.frames.length/cap.fps;
+    var count=Math.max(2,Math.round(duration*fps));
+    var idx=[], delays=[], previous=0;
+    for(var i=0;i<count;i++){
+      var sample=Math.round(i*cap.frames.length/count);
+      var end=Math.round((i+1)*duration*100/count)*10;
+      if(idx.length && cap.frames[sample]===cap.frames[idx[idx.length-1]]){
+        delays[delays.length-1]+=end-previous;
+      }else{
+        idx.push(sample);
+        delays.push(end-previous);
+      }
+      previous=end;
     }
     return {fps:fps,idx:idx,delays:delays};
   }
@@ -1191,7 +1200,7 @@
     var clear=255, colors=palette.slice(0,255);
     var i=0;
     function step(){
-      var end=Math.min(timing.idx.length,i+6);
+      var end=Math.min(timing.idx.length,i+4);
       for(;i<end;i++){
         if(state.cancelled) throw codedError("cancelled");
         var rgba=scaleFrame(cap.frames[timing.idx[i]]);
@@ -1318,9 +1327,7 @@
     function capture(){
       if(isGifSource)
         return captureGifSource(state,function(p){ progress(p*0.45); });
-      var opts=hasRvfc
-        ? {start:start,fps:15,maxSec:MAX_SEC}
-        : {start:start,fps:10,maxSec:6};
+      var opts={start:start,fps:captureRate(current.duration-start),maxSec:MAX_SEC};
       function report(p){ progress(p*0.45); }
       function checkMotion(cap){
         // A delayed video callback can fill every slot with the same frame.
