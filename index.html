@@ -566,6 +566,17 @@
       if(url.username || url.password || url.protocol!=="https:" || url.port) return null;
       if(/^(?:www\.)?discord\.com$/.test(url.hostname) && url.pathname.startsWith("/channels/"))
         return {error:"Copy the GIF or video link in Discord, not the message link."};
+      // Discord wraps external media separately from uploaded attachments.
+      // Only unwrap known KLIPY paths. Keep other sources on Discord's proxy.
+      var external=/^images-ext-\d+\.discordapp\.net$/.test(url.hostname) || url.hostname==="media.discordapp.net";
+      var wrapped=external && url.pathname.match(/^\/external\/[\w-]+\/https?\/([^/]+)(\/.*\.(?:mp4|gif|webm|mov))$/i);
+      if(wrapped || url.hostname==="static.klipy.com"){
+        if(wrapped && wrapped[1]==="static.klipy.com" && wrapped[2].startsWith("/ii/"))
+          url=new URL("https://static.klipy.com"+wrapped[2]);
+        if(url.hostname==="static.klipy.com" && !/^\/ii\/[\w./-]+\.(?:mp4|gif|webm|mov)$/i.test(url.pathname))
+          return {error:"Copy the direct KLIPY GIF or video link."};
+        return {url:url.href,name:url.pathname.split("/").pop()};
+      }
       if(!["cdn.discordapp.com","media.discordapp.net"].includes(url.hostname)) return null;
       if(!/^\/(?:attachments\/\d+\/\d+\/[^/]+\.(?:gif|mp4|webm|mov)|emojis\/\d+\.gif)$/i.test(url.pathname))
         return {error:"Use a direct Discord GIF, MP4, WebM or MOV link."};
@@ -588,11 +599,12 @@
     if(gifRoute) history.replaceState(null,"","/gif");
     if(link.error){ setStatus(link.error,true); return; }
     loadBtn.disabled=true;
-    setStatus("Loading from Discord …");
+    setStatus("Loading media …");
     try{
       var response;
       try{
         response=await fetch(link.url,{credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",redirect:"error"});
+        if(!response.ok) throw new Error();
       }catch(e){
         if(run!==generation) return;
         response=await fetch("/api/discord",{method:"POST",headers:{"Content-Type":"application/json"},

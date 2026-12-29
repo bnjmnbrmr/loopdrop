@@ -26,7 +26,7 @@ Choose **GIF download** for a direct download in the source aspect ratio without
 
 ### Discord
 
-Copy the **media link** from Discord and paste it into Loopdrop. Message links cannot access private chats. GIF downloads keep the original file. MP4, MOV and WebM attachments use the video converter. If the link expires, copy it again in Discord.
+Copy the **media link** from Discord and paste it into Loopdrop. Discord external media links (including KLIPY MP4 previews) and direct static.klipy.com/ii/ links are also supported. Message links cannot access private chats. GIF downloads keep the original file. MP4, MOV and WebM attachments use the video converter. If the link expires, copy it again in Discord.
 
 For a download link, use `/gif#url=` followed by the URL-encoded CDN link. Treat this link as private. Anyone with the signed URL may access the file until it expires.
 

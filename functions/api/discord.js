@@ -8,9 +8,12 @@ export async function onRequestPost({request}) {
   } catch {
     return fail(400);
   }
-  if (!["https://cdn.discordapp.com","https://media.discordapp.net"].includes(url.origin) ||
-      url.username || url.password ||
-      !/^\/(?:attachments\/\d+\/\d+\/[^/]+\.(?:gif|mp4|webm|mov)|emojis\/\d+\.gif)$/i.test(url.pathname))
+  const attachment = ["cdn.discordapp.com","media.discordapp.net"].includes(url.hostname) &&
+    /^\/(?:attachments\/\d+\/\d+\/[^/]+\.(?:gif|mp4|webm|mov)|emojis\/\d+\.gif)$/i.test(url.pathname);
+  const external = /^(?:images-ext-\d+|media)\.discordapp\.net$/.test(url.hostname) &&
+    /^\/external\/[\w-]+\/https?\/[^/]+\/.*\.(?:mp4|gif|webm|mov)$/i.test(url.pathname);
+  const klipy = url.hostname==="static.klipy.com" && /^\/ii\/[\w./-]+\.(?:mp4|gif|webm|mov)$/i.test(url.pathname);
+  if (url.protocol!=="https:" || url.port || url.username || url.password || !(attachment || external || klipy))
     return fail(403);
 
   const upstream = await fetch(url.href, {redirect:"error",cache:"no-store"});
