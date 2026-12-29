@@ -24,6 +24,10 @@ Paste an X post link, press and hold the finished GIF, tap Copy, paste it into W
 
 Choose **GIF download** for a direct download in the source aspect ratio without sticker margins or rounded corners. Choose **WhatsApp sticker** for a square preview. Long-press Copy becomes available when the finished sticker loads. Loopdrop remembers the selected mode in local storage when available.
 
+### Quote posts
+
+Loopdrop follows up to four quoted posts to find the GIF. If multiple clips are available, GIFs appear first. Selecting a clip updates the X link and, in download mode at `/gif`, the shareable post ID. Private or deleted posts may be unavailable.
+
 ### Direct links
 
 - [Open GIF download mode](https://sticker.bremlo.uk/gif)

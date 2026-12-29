@@ -481,19 +481,82 @@
     var tweet=data && data.tweet;
     if(!tweet || !tweet.media) return [];
     var all=tweet.media.all||tweet.media.videos||[];
-    return all.filter(function(m){return m.type==="gif"||m.type==="video";})
-      .map(function(m){return {url:m.url,thumb:m.thumbnail_url,width:m.width,height:m.height,type:m.type};});
+    return all.filter(function(m){return m.type==="gif"||m.type==="animated_gif"||m.type==="video";})
+      .map(function(m){return {url:m.url,thumb:m.thumbnail_url,width:m.width,height:m.height,type:m.type==="animated_gif"?"gif":m.type};});
   }
   function mediaFromVx(data){
     var ext=(data && data.media_extended)||[];
-    return ext.filter(function(m){return m.type==="gif"||m.type==="video";})
-      .map(function(m){return {url:m.url,thumb:m.thumbnail_url,width:m.size&&m.size.width,height:m.size&&m.size.height,type:m.type};});
+    return ext.filter(function(m){return m.type==="gif"||m.type==="animated_gif"||m.type==="video";})
+      .map(function(m){return {url:m.url,thumb:m.thumbnail_url,width:m.size&&m.size.width,height:m.size&&m.size.height,type:m.type==="animated_gif"?"gif":m.type};});
   }
 
   function fetchJson(url){
     return fetch(url).then(function(r){
       if(!r.ok) throw new Error("HTTP "+r.status);
       return r.json();
+    });
+  }
+
+  // Preserve snowflake IDs as strings. Never follow arbitrary URLs from post text.
+  function postRef(post,url){
+    var id=post && (post.id_str || post.tweetID || post.id);
+    if(typeof post==="string" && /^\d{5,20}$/.test(post)) id=post;
+    var link=url || (post && (post.url || post.tweetURL));
+    if(typeof post==="string" && !url) link=post;
+    var match=typeof link==="string" && link.match(/^https?:\/\/(?:(?:mobile|www)\.)?(?:x|twitter)\.com\/([\w]+|i\/web)\/status(?:es)?\/(\d{5,20})(?:[/?#]|$)/i);
+    if(match) return {id:match[2],url:"https://x.com/"+match[1]+"/status/"+match[2]};
+    if(typeof id==="string" && /^\d{5,20}$/.test(id)) return {id:id,url:"https://x.com/i/status/"+id};
+    return null;
+  }
+
+  async function resolvePost(id){
+    var seen=new Set(), candidates=[], embedded=null;
+    function readPost(post,fx){
+      var items=fx ? mediaFromFx({tweet:post}) : mediaFromVx(post);
+      var quote=fx ? post.quote || post.quoted_tweet : post.qrt;
+      return {
+        items:items.filter(function(m){return !!m.url;}),
+        next:postRef(quote,fx ? post.quote_url : post.qrtURL),
+        embedded:quote && typeof quote==="object" ? {post:quote,fx:fx} : null
+      };
+    }
+    var ref={id:id,url:"https://x.com/i/status/"+id};
+    for(var depth=0;ref && depth<5 && !seen.has(ref.id);depth++){
+      seen.add(ref.id);
+      var next=null, media=[], found=false;
+      if(embedded){
+        var nested=readPost(embedded.post,embedded.fx);
+        media=nested.items;
+        next=nested.next;
+        embedded=nested.embedded;
+      }
+      for(var provider of ["fx","vx"]){
+        if(media.length || next) break;
+        try{
+          var fx=provider==="fx";
+          var data=await fetchJson((fx ? "https://api.fxtwitter.com/status/" :
+            "https://api.vxtwitter.com/Twitter/status/")+ref.id);
+          var post=fx ? data.tweet : data;
+          if(!post) continue;
+          found=true;
+          var own=postRef(post);
+          if(own && own.id===ref.id && own.url.indexOf("/i/status/")<0) ref=own;
+          var info=readPost(post,fx);
+          media=info.items;
+          next=info.next;
+          embedded=info.embedded;
+        }catch(e){ /* Try the alternate provider, keeping any usable parent media. */ }
+      }
+      if(!found && !media.length && !next && !candidates.length) throw codedError("post");
+      media.forEach(function(m){ m.source=ref; m.depth=depth; candidates.push(m); });
+      ref=next;
+    }
+    // A quote can have its own video or GIF. Prefer GIFs and keep all choices.
+    // When a provider repeats the original media, retain the original attribution.
+    var unique=new Map();
+    candidates.forEach(function(m){ unique.set(m.url.split("?")[0],m); });
+    return Array.from(unique.values()).sort(function(a,b){
+      return Number(b.type==="gif")-Number(a.type==="gif") || b.depth-a.depth;
     });
   }
 
@@ -504,19 +567,17 @@
     if(!id){ setStatus("That doesn't look like an X post link.",true); return; }
     resetCurrent(); result.hidden=true; pv.pause();
     setStatus("Loading …"); loadBtn.disabled=true; picker.hidden=true; picker.innerHTML="";
-    fetchJson("https://api.fxtwitter.com/status/"+id)
-      .then(function(d){ var m=mediaFromFx(d); if(!m.length) throw new Error("empty"); return m; })
-      .catch(function(){
-        return fetchJson("https://api.vxtwitter.com/Twitter/status/"+id)
-          .then(function(d){ return mediaFromVx(d); });
-      })
+    var requestGeneration=generation;
+    resolvePost(id)
       .then(function(media){
+        if(requestGeneration!==generation) return;
         loadBtn.disabled=false;
         if(!media.length){ setStatus("No GIF in this post.",true); return; }
         if(media.length>1) showPicker(media);
         selectMedia(media[0]);
       })
       .catch(function(){
+        if(requestGeneration!==generation) return;
         loadBtn.disabled=false;
         setStatus("Post not found. Is it public?",true);
       });
@@ -554,6 +615,11 @@
   }
 
   function selectMedia(m){
+    linkInput.value=m.source.url;
+    if(downloadOnly){
+      gifRoute=true;
+      history.replaceState(null,"","/gif?post="+m.source.id);
+    }
     setStatus("Loading …");
     // Stream straight from video.twimg.com (CORS mirrors Origin)
     loadVideo({url:m.url,remote:true});
@@ -585,6 +651,7 @@
   }
 
   function resetCurrent(){
+    loadBtn.disabled=false;
     abortEncoding();
     generation++;
     if(trimTimer){ clearTimeout(trimTimer); trimTimer=null; }
